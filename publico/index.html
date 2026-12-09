@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fazenda Boa</title>
+<meta name="claude:search" content="Jogo de fazenda isométrico no navegador. O jogador planta, colhe, cria animais e melhora o celeiro, mas precisa trabalhar nas fazendas dos vizinhos para ganhar materiais, reputação, sementes raras e energia. Tem profissões, pragas, animais doentes, encomendas coletivas e um mercado com chat, no estilo de FarmVille.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -195,7 +196,7 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;bac
 .pop{border:0;padding:0 14px 14px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.3);border-radius:18px}
 .pop .ph,#barnPop .ph{margin:0 -14px 10px;padding:10px 14px;color:#fff;display:flex;justify-content:space-between;align-items:center}
 .pop .ph h3,.pop .ph h2{color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.2)}
-#seedPop .ph{background:linear-gradient(90deg,#3f9a2c,#7cc24f)}#shopPop .ph{background:linear-gradient(90deg,#e5552a,#f2a23a)}#barnPop .ph{background:linear-gradient(90deg,#a5302a,#e0552a)}
+#seedPop .ph{background:linear-gradient(90deg,#3f9a2c,#7cc24f)}#mPanel .ph{background:linear-gradient(90deg,#8a5a34,#c99a62)}#shopPop .ph{background:linear-gradient(90deg,#e5552a,#f2a23a)}#barnPop .ph{background:linear-gradient(90deg,#a5302a,#e0552a)}
 .pop .x{background:rgba(255,255,255,.9);border:0}
 .si{border-radius:14px;border:2px solid #f0e6d2;background:linear-gradient(#fff,#fbf5e8)}
 #shopPop .stabs button[aria-pressed=true]{background:linear-gradient(#ffd08a,#f2a23a);border-color:#f07a1a;color:#4a2a08}
@@ -228,6 +229,20 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;bac
 .mats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.mat{display:grid;justify-items:center;gap:1px;background:#fff;border:2px solid #f0d6cf;border-radius:12px;padding:6px 2px;font-size:11px;text-align:center}.mat.ok{border-color:#9ad056;background:#f3fbe9}.mat svg{width:30px;height:30px}.mat .coin.big{width:24px;height:24px;margin:3px}.mat span{font-weight:800;color:#8a5a14}
 .upb{width:100%;margin-top:8px;background:linear-gradient(#7cd14a,#3f9a2c);box-shadow:0 3px 0 #2a6e1c}
 #barnPop{max-height:min(75%,620px);overflow:auto}
+/* vizinhança */
+#vFarm .box.be{background:linear-gradient(#fff4d6,#ffe1a0);color:#7a4a08}.be .xpbar{width:90px}.be .xpbar b{background:linear-gradient(90deg,#ffd54a,#f08a1a)}
+.eat{min-height:26px;padding:0 8px;font-size:12px;border-radius:8px;background:#3f9a2c;box-shadow:0 2px 0 #2a6e1c}
+.rb{position:relative}.rb .sdot{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;border:2px solid #fff;background:#2b2116;color:#ffe07a;font:800 11px/16px Nunito,sans-serif;font-style:normal;padding:0 4px}
+.sosOn .hint{display:none}.sos{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:6;min-height:40px;padding:6px 16px;border-radius:999px;background:linear-gradient(#ff6b52,#c8402f);box-shadow:0 3px 0 #8e2a1e,0 0 0 3px #fff;animation:pul 1.4s ease-in-out infinite}
+.sos[hidden]{display:none}@media(prefers-reduced-motion:reduce){.sos{animation:none}}
+.stars{color:#e8a10c;letter-spacing:1px;white-space:nowrap}.stars.big{font-size:34px;margin:4px 0;line-height:1}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}.pcard{display:grid;gap:2px;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 2px 0 var(--line)}.pcard small{font-weight:600;color:var(--mute)}.pcard em{font-style:normal;font-size:12px;color:#8a5a14}.pcard.on{border-color:var(--gold);background:#fff3c4;color:#2b2116;opacity:1}
+.how{margin:4px 0;padding-left:20px;font-size:14px}.how li{margin:2px 0}
+.nc.vila{background:#fff3c4}.nc.sosn{box-shadow:0 0 0 3px #c8402f}.nc .st{color:#c27c00;font-size:10px}
+.mr.ord{background:linear-gradient(90deg,#eaf6ff,#fffaf0)}.mr.ord small{font-size:12px;color:#6d5f4c;display:block}.mrw .tag{background:#e3d6bd;color:#2b2116}
+.mr.ord .mrw button+button{margin-left:0}
+.sl{display:grid;gap:8px;margin:8px 0}.sl .row{border-top:1px dashed var(--line)}
+@media(max-width:600px){.be .xpbar{display:none}.sos{top:206px}.hud.tr{flex-direction:column}.hud.tr .rb:not(.sm){width:46px;height:46px}}
 </style>
 </head>
 <body>
@@ -236,6 +251,7 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;bac
   <canvas id="cv" class="cv" aria-label="Sua fazenda. Arraste para mover o mapa, use os botões de zoom."></canvas>
 
   <div class="hint" id="hint"></div>
+  <button class="sos" id="bSos" hidden></button>
   <div class="modebar" id="modeBar" hidden><span id="modeTxt"></span><button id="modeDone">Pronto</button></div>
 
   <div class="hud tl">
@@ -245,11 +261,13 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;bac
       <div class="box bc"><i class="coin"></i><span id="coins" class="num">0</span></div>
       <div class="box bx" title="Experiência"><span>XP</span><i class="xpbar"><b id="xpb"></b></i><span id="xpt" class="num sm"></span></div>
       <div class="box bl" title="Tamanho do terreno"><span>Terreno</span><span id="land" class="num"></span></div>
+      <div class="box be" title="Energia: cada ação na sua fazenda gasta 1"><span>Energia</span><i class="xpbar"><b id="enb"></b></i><span id="ent" class="num sm"></span><button class="eat" id="bEat" title="Comer marmita (+12 energia)">Comer <span id="fdn" class="num"></span></button></div>
       <div class="net" id="net">Conectando…</div>
     </div>
   </div>
 
   <div class="hud tr">
+    <button class="rb" id="bProf" title="Perfil e reputação" aria-label="Perfil e reputação"><svg viewBox="0 0 40 40"><path d="M20 4 l5 11 l12 1 l-9 8 l3 12 l-11 -6 l-11 6 l3 -12 l-9 -8 l12 -1z" fill="#f2b632" stroke="#b9831c" stroke-width="2"/></svg><i class="sdot" id="stN"></i></button>
     <button class="rb" id="bBarn" aria-pressed="false" title="Celeiro" aria-label="Celeiro"><svg viewBox="0 0 40 40"><path d="M6 18 L20 7 L34 18 V34 H6Z" fill="#c8402f"/><path d="M4 19 L20 6 L36 19" stroke="#8e2a1e" stroke-width="3" fill="none"/><rect x="14" y="22" width="12" height="12" fill="#f6f0e2"/><path d="M14 22 L26 34 M26 22 L14 34" stroke="#c8402f" stroke-width="2"/></svg></button>
     <button class="rb" id="bMkt" title="Mercado" aria-label="Ir ao mercado"><svg viewBox="0 0 40 40"><rect x="8" y="18" width="24" height="16" fill="#b07a4a"/><path d="M5 10 H35 L33 19 H7Z" fill="#fff"/><path d="M5 10 H11 L10 19 H7Z M17 10 H23 L23 19 H17Z M29 10 H35 L33 19 H30Z" fill="#c8402f"/><circle cx="15" cy="17" r="3" fill="#e0352b"/><circle cx="24" cy="17" r="3" fill="#f2b632"/></svg></button>
     <div class="zm"><button class="rb sm" id="zIn" aria-label="Aproximar">+</button><button class="rb sm" id="zOut" aria-label="Afastar">−</button></div>
@@ -299,10 +317,12 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;bac
 <script>
 {
 /* ================= dados do jogo ================= */
-const CROPS={trigo:{n:'Trigo',seed:5,sell:12,t:30,xp:3,lv:1,c:'#e8b830'},milho:{n:'Milho',seed:10,sell:26,t:60,xp:5,lv:1,c:'#f4c430'},cenoura:{n:'Cenoura',seed:8,sell:20,t:45,xp:4,lv:2,c:'#f07a1a'},tomate:{n:'Tomate',seed:15,sell:40,t:90,xp:7,lv:3,c:'#e0352b'},morango:{n:'Morango',seed:25,sell:70,t:150,xp:10,lv:4,c:'#d81b4a'}};
+const CROPS={trigo:{n:'Trigo',seed:5,sell:12,t:30,xp:3,lv:1,c:'#e8b830'},milho:{n:'Milho',seed:10,sell:26,t:60,xp:5,lv:1,c:'#f4c430'},cenoura:{n:'Cenoura',seed:8,sell:20,t:45,xp:4,lv:2,c:'#f07a1a'},tomate:{n:'Tomate',seed:15,sell:40,t:90,xp:7,lv:3,c:'#e0352b'},morango:{n:'Morango',seed:25,sell:70,t:150,xp:10,lv:4,c:'#d81b4a'},
+  girassol:{n:'Girassol',seed:0,sell:90,t:120,xp:12,lv:1,c:'#f6c21c',rare:1},abobora:{n:'Abóbora',seed:0,sell:160,t:240,xp:20,lv:1,c:'#e8781a',rare:1}};
+const BUY=Object.keys(CROPS).filter(c=>!CROPS[c].rare);
 const PROD={ovo:{n:'Ovo',sell:28,c:'#f3e6c4'},la:{n:'Lã',sell:50,c:'#e9e6df'},leite:{n:'Leite',sell:65,c:'#bfe6f7'},maca:{n:'Maçã',sell:16,c:'#e0352b'},laranja:{n:'Laranja',sell:14,c:'#f59a1f'},limao:{n:'Limão',sell:18,c:'#8cc63f'},cereja:{n:'Cereja',sell:30,c:'#c2183c'},pessego:{n:'Pêssego',sell:34,c:'#f7a072'},trufa:{n:'Trufa',sell:95,c:'#6b4425'}};
 const GOODS=Object.assign({},CROPS,PROD);
-const ACT={mao:'Seta',arar:'Arar',plantar:'Plantar',regar:'Regar',colher:'Colher',cuidar:'Cuidar'};
+const ACT={mao:'Seta',arar:'Arar',plantar:'Plantar',regar:'Regar',colher:'Colher',cuidar:'Cuidar',limpar:'Limpar pragas',curar:'Curar animais'};
 const HINT={mao:'Seta: arraste para andar pelo mapa. Escolha uma ferramenta embaixo para trabalhar.',arar:'Arar: toque ou arraste sobre o capim',plantar:'Plantar: escolha a semente e toque ou arraste sobre os campos arados',regar:'Regar: toque ou arraste sobre os campos plantados',colher:'Colher: campos prontos e macieiras com maçãs',cuidar:'Cuidar: toque nos animais para dar comida e recolher ovo, lã, leite…'};
 const CAT={
   canteiro:{n:'Campo',g:'terra',cost:10,lv:1,info:'O fazendeiro ara logo depois'},
@@ -310,26 +330,26 @@ const CAT={
   laranjeira:{n:'Laranjeira',g:'arvores',cost:45,lv:1,fruit:{p:'laranja',t:90,n:3},info:'3 laranjas a cada 1,5 min'},
   macieira:{n:'Macieira',g:'arvores',cost:70,lv:2,fruit:{p:'maca',t:120,n:3},info:'3 maçãs a cada 2 min'},
   limoeiro:{n:'Limoeiro',g:'arvores',cost:80,lv:2,fruit:{p:'limao',t:120,n:3},info:'3 limões a cada 2 min'},
-  cerejeira:{n:'Cerejeira',g:'arvores',cost:120,lv:3,fruit:{p:'cereja',t:180,n:3},info:'3 cerejas a cada 3 min'},
-  pessegueiro:{n:'Pessegueiro',g:'arvores',cost:150,lv:4,fruit:{p:'pessego',t:210,n:3},info:'3 pêssegos a cada 3,5 min'},
-  galinheiro:{n:'Galinheiro',g:'animais',cost:80,lv:1,w:2,h:2,houses:'galinha',info:'Casa para até 6 galinhas'},
-  aprisco:{n:'Aprisco',g:'animais',cost:150,lv:2,w:2,h:2,houses:'ovelha',info:'Casa para até 6 ovelhas'},
-  estabulo:{n:'Estábulo',g:'animais',cost:250,lv:3,w:2,h:2,houses:'vaca',info:'Casa para até 6 vacas'},
-  chiqueiro:{n:'Chiqueiro',g:'animais',cost:300,lv:4,w:2,h:2,houses:'porco',info:'Casa para até 6 porcos'},
+  cerejeira:{n:'Cerejeira',g:'arvores',cost:120,lv:3,rep:2,fruit:{p:'cereja',t:180,n:3},info:'3 cerejas a cada 3 min'},
+  pessegueiro:{n:'Pessegueiro',g:'arvores',cost:150,lv:4,rep:3,fruit:{p:'pessego',t:210,n:3},info:'3 pêssegos a cada 3,5 min'},
+  galinheiro:{n:'Galinheiro',g:'animais',cost:80,lv:1,mat:{tabua:1,prego:1},w:2,h:2,houses:'galinha',info:'Casa para até 6 galinhas'},
+  aprisco:{n:'Aprisco',g:'animais',cost:150,lv:2,rep:2,mat:{tabua:2,prego:2},w:2,h:2,houses:'ovelha',info:'Casa para até 6 ovelhas'},
+  estabulo:{n:'Estábulo',g:'animais',cost:250,lv:3,rep:3,mat:{tabua:3,prego:3,tinta:1},w:2,h:2,houses:'vaca',info:'Casa para até 6 vacas'},
+  chiqueiro:{n:'Chiqueiro',g:'animais',cost:300,lv:4,rep:4,mat:{tabua:4,prego:4,tinta:2},w:2,h:2,houses:'porco',info:'Casa para até 6 porcos'},
   galinha:{n:'Galinha',g:'animais',cost:40,lv:1,feed:'trigo',p:'ovo',t:60,info:'Come trigo, bota ovo',needs:'galinheiro'},
-  ovelha:{n:'Ovelha',g:'animais',cost:90,lv:2,feed:'trigo',p:'la',t:90,info:'Come trigo, dá lã',needs:'aprisco'},
-  vaca:{n:'Vaca',g:'animais',cost:150,lv:3,feed:'milho',p:'leite',t:120,info:'Come milho, dá leite',needs:'estabulo'},
-  porco:{n:'Porco',g:'animais',cost:200,lv:4,feed:'cenoura',p:'trufa',t:150,info:'Come cenoura, acha trufa',needs:'chiqueiro'},
+  ovelha:{n:'Ovelha',g:'animais',cost:90,lv:2,rep:2,feed:'trigo',p:'la',t:90,info:'Come trigo, dá lã',needs:'aprisco'},
+  vaca:{n:'Vaca',g:'animais',cost:150,lv:3,rep:3,feed:'milho',p:'leite',t:120,info:'Come milho, dá leite',needs:'estabulo'},
+  porco:{n:'Porco',g:'animais',cost:200,lv:4,rep:4,feed:'cenoura',p:'trufa',t:150,info:'Come cenoura, acha trufa',needs:'chiqueiro'},
   cercaA:{n:'Cerca ↘',g:'deco',cost:3,lv:1},
   cercaB:{n:'Cerca ↗',g:'deco',cost:3,lv:1},
   flores:{n:'Flores',g:'deco',cost:8,lv:1},
   arbusto:{n:'Arbusto',g:'deco',cost:10,lv:1},
   bandeira:{n:'Bandeira',g:'deco',cost:20,lv:1},
   banco:{n:'Banco',g:'deco',cost:25,lv:1},
-  espantalho:{n:'Espantalho',g:'deco',cost:35,lv:2},
-  casinha:{n:'Casinha de cachorro',g:'deco',cost:50,lv:2},
+  espantalho:{n:'Espantalho',g:'deco',cost:35,lv:2,info:'Espanta corvos num raio de 3 campos'},
+  casinha:{n:'Casinha de cachorro',g:'deco',cost:50,lv:2,mat:{tabua:1}},
   lago:{n:'Lago',g:'deco',cost:120,lv:3,w:2,h:2,flat:1},
-  moinho:{n:'Moinho',g:'deco',cost:300,lv:4,w:2,h:2},
+  moinho:{n:'Moinho',g:'deco',cost:300,lv:4,w:2,h:2,rep:3,mat:{tabua:4,prego:2,engrenagem:2}},
   casa:{n:'Casa',g:'x',cost:0,lv:1,w:3,h:3,fixed:1},
   celeiro:{n:'Celeiro',g:'x',cost:0,lv:1,w:2,h:2,fixed:1}
 };
@@ -342,7 +362,7 @@ let JOBS=[],ONL=[],NAMES={},isOn=false,offer=false,price=3,hb=null,work=null,wor
 function newFarm(){return {name:'Minha fazenda',coins:100,xp:0,nid:100,v:6,bl:1,mat:{},
   plots:[0,1,2,3,4,5].map(i=>({id:'p'+i,x:30+i%3,y:30+Math.floor(i/3),s:'arado'})),
   items:[{id:'casa',k:'casa',x:25,y:25},{id:'i5',k:'galinheiro',x:25,y:29},{id:'celeiro',k:'celeiro',x:32,y:25},{id:'i6',k:'galinha',x:27,y:30,f:0},{id:'i7',k:'flores',x:28,y:25},{id:'i8',k:'caminho',x:28,y:26},{id:'i9',k:'caminho',x:28,y:27},{id:'i10',k:'caminho',x:29,y:28}],
-  seeds:{trigo:5},barn:{},applied:[],paid:[],upd:0}}
+  seeds:{trigo:5},barn:{},applied:[],paid:[],upd:0,rep:0,jd:0,tl:{},food:2,prof:''}}
 function migrate(s){
   if(!s||!Array.isArray(s.plots))return newFarm();
   s.applied=s.applied||[];s.paid=s.paid||[];s.seeds=s.seeds||{};s.barn=s.barn||{};
@@ -363,7 +383,7 @@ function migrate(s){
   if(s.v===5){if(!s.items.some(i=>i.k==='celeiro')){const occ=new Set();s.plots.forEach(p=>occ.add(p.x+','+p.y));s.items.forEach(i=>{const c=CAT[i.k];if(!c)return;for(let a=0;a<(c.w||1);a++)for(let b=0;b<(c.h||1);b++)occ.add((i.x+a)+','+(i.y+b))});const A=areaOf(s);let spot=null;
       for(let x=A.x1-2;x>=A.x0&&!spot;x--)for(let y=A.y0;y<A.y1-1&&!spot;y++)if(![[0,0],[1,0],[0,1],[1,1]].some(([a,b])=>occ.has((x+a)+','+(y+b))))spot=[x,y];
       if(spot)s.items.push({id:'celeiro',k:'celeiro',x:spot[0],y:spot[1]})}s.v=6}
-  s.bl=s.bl||1;s.mat=s.mat||{};
+  s.bl=s.bl||1;s.mat=s.mat||{};s.rep=+s.rep||0;s.jd=+s.jd||0;s.tl=s.tl||{};s.food=s.food==null?2:+s.food||0;s.prof=s.prof||'';
   s.nid=Math.max(s.nid||0,100,s.plots.length+s.items.length+10);
   return s}
 function areaOf(st){const l=Math.floor(Math.sqrt((st.xp||0)/12))+1,side=Math.min(N,10+(l-1)*4),o=Math.floor((N-side)/2);return {x0:o,y0:o,x1:o+side,y1:o+side,side,l}}
@@ -379,15 +399,83 @@ const stage=p=>p.s!=='plantado'?-1:ready(p)?3:frac(p)<.15?0:frac(p)<.5?1:2;
 const TH=[.2,.55];
 const roll=str=>{let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h/4294967296};
 const THIRST={first:2000,every:15000,chance:.15};
-function thirsty(p){if(p.s!=='plantado'||!p.w||ready(p))return false;const base=p.lw||p.w,t=Date.now()-base;if(t<THIRST.first)return false;
+function thirsty(p){if(p.s!=='plantado'||!p.w||ready(p)||p.pest)return false;const base=p.lw||p.w,t=Date.now()-base;if(t<THIRST.first)return false;
   const n=Math.floor((t-THIRST.first)/THIRST.every);for(let k=0;k<=n;k++)if(roll(p.x+','+p.y+','+base+','+k)<THIRST.chance)return true;return false}
-const elig=(p,a)=>a==='arar'?p.s==='grama':a==='plantar'?p.s==='arado':a==='regar'?thirsty(p):a==='colher'?ready(p):false;
+const elig=(p,a)=>p.pest?a==='limpar':a==='arar'?p.s==='grama':a==='plantar'?p.s==='arado':a==='regar'?thirsty(p):a==='colher'?ready(p):false;
 const fp=k=>[CAT[k].w||1,CAT[k].h||1];
 function itemT(it){const c=CAT[it.k];return c.feed?c.t:c.fruit?c.fruit.t:0}
 function itemFrac(it){const c=CAT[it.k],t=itemT(it);if(!t)return 0;if(c.feed&&!it.f)return 0;return Math.min(1,(Date.now()-(it.f||0))/(t*1000))}
-const itemReady=it=>{const c=CAT[it.k];return (c.feed&&it.f>0||c.fruit)&&itemFrac(it)>=1};
+const itemReady=it=>{const c=CAT[it.k];return !it.sick&&(c.feed&&it.f>0||c.fruit)&&itemFrac(it)>=1};
 try{S=migrate(JSON.parse(localStorage.getItem('fazendaboa')))}catch(e){S=newFarm()}
 function mkPrice(c){const h=Math.floor(Date.now()/36e5);let x=Math.sin((h+1)*99.1+c.length*7.7)*1e4;x-=Math.floor(x);return Math.round(GOODS[c].sell*(.8+.4*x))}
+
+/* ================= vizinhança: reputação, materiais, ferramentas, energia, profissões ================= */
+const REPT=[0,5,15,35,70],stars=(r=S.rep)=>REPT.filter(t=>(+r||0)>=t).length,starTxt=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+const PCAP=[0,8,14,22,34,50],priceCap=()=>PCAP[stars()];
+function addRep(n){const a=stars();S.rep=(S.rep||0)+n;if(stars()>a)setTimeout(()=>toast('Reputação '+stars()+' estrelas! Novos itens na loja e você pode cobrar até '+priceCap()+' por canteiro.'),2400)}
+const needJobs=L=>L>=5?(L-4)*3:0;
+const xpLocked=()=>{const l=lvl();return S.xp>=lvXp(l+1)-1&&(S.jd||0)<needJobs(l+1)};
+function releaseXp(){if(S.xpBank>0){const b=S.xpBank;S.xpBank=0;gainXp(b)}}
+const matTxt=m=>Object.keys(m).map(k=>MAT[k].n+' '+m[k]).join(' · ');
+const matOk=m=>!m||Object.keys(m).every(k=>(S.mat[k]||0)>=m[k]);
+function matTake(m){if(m)for(const k in m)S.mat[k]=(S.mat[k]||0)-m[k]}
+function giveMat(q,key){const ks=Object.keys(MAT),k=ks[Math.floor(roll(key)*ks.length)];S.mat[k]=(S.mat[k]||0)+q;return q+' '+(q>1?MAT[k].pl:MAT[k].n.toLowerCase())}
+const TOOLS={arado:{n:'Arado de ferro',need:{engrenagem:2,prego:2},coins:120,info:'Arar fica 2× mais rápido'},regador:{n:'Regador grande',need:{engrenagem:2,tinta:1},coins:100,info:'Regar fica 2× mais rápido e dá +1 XP'},cesta:{n:'Cesta de colheita',need:{engrenagem:3,tabua:2},coins:150,info:'Cada campo colhido rende 3 em vez de 2'}};
+function craft(k){const t=TOOLS[k];if(!t||S.tl[k])return;if(!matOk(t.need)||S.coins<t.coins){toast('Faltam materiais ou moedas. Materiais vêm de serviços para vizinhos.');return}matTake(t.need);S.coins-=t.coins;S.tl[k]=1;gainXp(15);save();renderAll();renderBarn();toast(t.n+' pronto! '+t.info+'.')}
+const ENR=45e3,enMax=()=>30+5*lvl();
+function energy(){const m=enMax();if(S.en==null){S.en=m;S.enT=Date.now()}if(S.en>=m){S.enT=Date.now();return S.en}const k=Math.floor((Date.now()-(S.enT||0))/ENR);if(k>0){S.en=Math.min(m,S.en+k);S.enT=(S.enT||0)+k*ENR}return S.en}
+function eat(){if(!(S.food>0)){toast('Sem marmitas. Cada serviço feito para um vizinho dá uma marmita.');return}const m=enMax();if(energy()>=m){toast('A energia já está cheia.');return}S.food--;S.en=Math.min(m,S.en+12);save();renderTop();toast('Nham! +12 de energia.')}
+const PROF={lavrador:{n:'Lavrador',a:['arar','limpar'],d:'Ara e limpa pragas melhor'},jardineiro:{n:'Jardineiro',a:['plantar','regar'],d:'Planta e rega melhor'},colhedor:{n:'Colhedor',a:['colher'],d:'Colhe melhor'},tratador:{n:'Tratador',a:['curar'],d:'O único que cura animais doentes'}};
+function chooseProf(k){if(!PROF[k]||lvl()<4||S.prof===k)return;const cost=S.prof?200:0;if(S.coins<cost){toast('Trocar de profissão custa 200 moedas.');return}S.coins-=cost;S.prof=k;save();renderAll();openProfile();toast('Agora você é '+PROF[k].n.toLowerCase()+'!');if(isOn)presence()}
+const VILA_MAX=5,VILA_T=45e3,dayKey=()=>new Date().toDateString();
+function vilaN(){if(!S.vd||S.vd.d!==dayKey())S.vd={d:dayKey(),n:0};return S.vd.n}
+function vilaGo(){if(S.vt){toast('Você já está ajudando na vila.');return}if(vilaN()>=VILA_MAX){toast('A vila já teve ajuda hoje. Trabalhe para vizinhos de verdade na praça!');return}S.vd.n++;S.vt=Date.now()+VILA_T;save();renderNbar();toast('Você foi ajudar na vila. Volta em '+fmtS(VILA_T/1000)+'.')}
+function vilaTick(){if(!S.vt||Date.now()<S.vt)return;S.vt=0;const c=10+2*lvl(),k=S.vd?S.vd.d+S.vd.n:'v';S.coins+=c;S.food=(S.food||0)+1;addRep(1);S.jd=(S.jd||0)+1;track('trabalho');let pr='';if(roll('vila'+k)<.5)pr=' · +'+giveMat(1,'vm'+k);releaseXp();save();renderAll();toast('A vila agradece! +'+c+' moedas · +1 marmita'+pr)}
+const PEST_T=5*60e3,scared=(st,p)=>(st.items||[]).some(i=>i.k==='espantalho'&&Math.abs(i.x-p.x)<=3&&Math.abs(i.y-p.y)<=3);
+const pestLeft=p=>fmtS((p.pest.t+PEST_T-Date.now())/1000);
+const sosN=()=>S.plots.filter(p=>p.pest).length+S.items.filter(i=>i.sick&&!i.vet).length;
+function pestTick(){const now=Date.now();let ch=false,lost=0;
+  for(const p of S.plots)if(p.pest&&(p.s!=='plantado'||now>p.pest.t+PEST_T)){if(p.s==='plantado'){lost++;p.s='grama';delete p.c;delete p.w;delete p.wt;delete p.lw}delete p.pest;ch=true}
+  for(const it of S.items)if(it.vet&&now>=it.vet){delete it.sick;delete it.vet;ch=true;toast('O veterinário curou: '+CAT[it.k].n.toLowerCase()+'.')}
+  if(lost)toast((lost>1?lost+' plantações foram perdidas':'Uma plantação foi perdida')+' para as pragas. Peça ajuda mais cedo!');
+  const w=Math.floor(now/36e4);if(lvl()>=2&&S.pw!==w){S.pw=w;const r=roll((me||'eu')+':p'+w);
+    if(r<.4){const cand=S.plots.filter(p=>p.s==='plantado'&&!ready(p)&&!p.pest).sort((a,b)=>roll(a.id+w)-roll(b.id+w));
+      if(cand.length>=3){const n=1+Math.floor(r*10)%3;cand.slice(0,n).forEach(p=>{p.pest={k:!scared(S,p)&&roll(p.id+'k'+w)<.55?'corvo':'erva',t:now}});ch=true;toast('Pragas na fazenda! Ervas você mesmo tira; corvos só um vizinho espanta. Toque em SOS.')}}
+    if(lvl()>=3)for(const it of S.items)if(CAT[it.k]&&CAT[it.k].feed&&!it.sick&&roll(it.id+':s'+w)<.08){it.sick=now;ch=true;toast('Um animal ficou doente ('+CAT[it.k].n.toLowerCase()+')! Só um tratador ou o veterinário da vila cura.')}}
+  if(ch){save();renderAll();if(isOn)presence()}}
+function openSos(){const ps=S.plots.filter(p=>p.pest),cv=ps.filter(p=>p.pest.k==='corvo').length,ev=ps.length-cv,sk=S.items.filter(i=>i.sick&&!i.vet),on=!!(db&&me&&canW),soon=ps.reduce((a,p)=>Math.min(a,p.pest.t+PEST_T),Infinity);
+  $('#ov').hidden=false;
+  $('#modal').innerHTML=`<div class="ph"><h2>Pedir ajuda</h2><button class="ghost x" id="wClose" aria-label="Fechar">✕</button></div>`
+  +(ps.length?`<h3>Pragas: ${cv} campo${cv===1?'':'s'} com corvos, ${ev} com ervas</h3><p>Se ninguém limpar, a plantação se perde. A primeira acaba em <b>${fmtS((soon-Date.now())/1000)}</b>. ${ev?'Ervas você mesmo tira tocando no campo. ':''}Corvos só um vizinho espanta. Quem ajuda ganha sementes raras.</p>${on?`<div class="form"><label>Paga por campo<input id="sosPay" type="number" min="1" max="50" value="4"></label><button id="sosPest">Pedir ajuda no quadro (${ps.length})</button></div>`:'<p class="empty">Sem conexão não dá para chamar vizinhos. Espantalhos perto dos campos evitam corvos.</p>'}`:'')
+  +(sk.length?`<h3>Animais doentes: ${sk.length}</h3><p>Doentes não comem nem produzem. Só um vizinho tratador cura — ou o veterinário da vila, que é caro.</p><div class="btns">${on?`<button id="sosVet">Pedir a um tratador (${sk.length})</button>`:''}<button class="ghost" id="sosVila" ${S.coins<80*sk.length?'disabled':''}>Veterinário da vila (${80*sk.length} moedas, 3 min)</button></div>`:'')
+  +(!ps.length&&!sk.length?'<p>Tudo em ordem na fazenda!</p>':'')}
+function sosPost(a,n,per){if(JOBS.some(j=>j.owner===me&&j.action===a&&(j.status==='aberto'||j.status==='andamento'))){toast('Você já tem um pedido desse no quadro.');return}post(a,n,per,'');closeWork()}
+function callVet(){const s=S.items.filter(i=>i.sick&&!i.vet),c=80*s.length;if(!s.length)return;if(S.coins<c){toast('O veterinário cobra 80 moedas por animal.');return}S.coins-=c;s.forEach(i=>i.vet=Date.now()+180e3);save();renderAll();closeWork();toast('O veterinário da vila chega em 3 minutos.')}
+const ORDC=['trigo','milho','cenoura','tomate'],ORDB={trigo:160,milho:120,cenoura:120,tomate:80};
+let PARTS=[],unParts=null,partsFor='';
+function ordDef(){const h=Math.floor(Date.now()/36e5),c=ORDC[Math.floor(roll('ord'+h)*ORDC.length)],solo=!(db&&me),q=solo?Math.round(ORDB[c]/4):ORDB[c];return {id:'h'+h,c,q,unit:Math.round(CROPS[c].sell*2.5),end:(h+1)*36e5,solo}}
+function ordTotal(d){if(d.solo||partsFor!==d.id)return S.ord.n;let t=0;for(const p of PARTS)if(p.id!==me)t+=Math.max(0,Math.min(5000,+p.n||0));return t+S.ord.n}
+function ordCur(){const d=ordDef();if(!S.ord||S.ord.id!==d.id){ordSettle();S.ord={id:d.id,c:d.c,q:d.q,unit:d.unit,n:0,cl:0,tot:0}}
+  if(db&&me&&partsFor!==d.id){if(unParts)unParts();partsFor=d.id;PARTS=[];unParts=db.collection('orders/'+d.id+'/parts').onSnapshot(s=>{PARTS=s.docs.map(x=>Object.assign({},x.data(),{id:x.id}));S.ord.tot=ordTotal(ordDef());renderOrd()},()=>{})}
+  return d}
+function ordSettle(){const o=S.ord;if(!o||o.cl||!o.n)return;o.cl=1;const tot=Math.max(o.tot||0,o.n);
+  if(tot>=o.q){const g=Math.round(o.q*o.unit*o.n/tot);S.coins+=g;toast('Encomenda anterior cumprida! +'+g+' moedas.')}else{const g=Math.round(o.n*CROPS[o.c].sell*.5);S.coins+=g;toast('A encomenda passada não foi completada. O mercado pagou metade: +'+g+' moedas.')}save()}
+async function ordGive(q){const d=ordCur(),c=d.c,have=S.barn[c]||0;q=q==='all'?have:Math.min(+q||0,have);if(!q){toast('Você não tem '+CROPS[c].n.toLowerCase()+' no celeiro. Colha ou contrate vizinhos para colher.');return}
+  const falta=d.q-ordTotal(d);if(falta<=0){toast('Essa encomenda já está completa!');return}q=Math.min(q,falta);
+  S.barn[c]-=q;S.ord.n+=q;S.ord.tot=ordTotal(d);track('encomenda','',q);gainXp(Math.ceil(q/4));save();renderAll();toast('+'+q+' '+CROPS[c].n.toLowerCase()+' na encomenda!');
+  if(db&&me&&canW){try{await db.doc('orders/'+d.id+'/parts/'+me).set({n:S.ord.n,at:Date.now()})}catch(e){}}}
+function ordClaim(){const d=ordCur(),o=S.ord,tot=ordTotal(d);if(o.cl||!o.n||tot<d.q)return;o.cl=1;const g=Math.round(d.q*d.unit*o.n/Math.max(tot,d.q));S.coins+=g;addRep(2);const m=giveMat(1,'om'+o.id+(me||''));let rs='';if(o.n>=10){S.seeds.girassol=(S.seeds.girassol||0)+2;rs=' · +2 sementes de girassol'}gainXp(15);save();renderAll();toast('Encomenda entregue! +'+g+' moedas · +'+m+rs)}
+function ordHtml(){const d=ordCur(),o=S.ord,tot=ordTotal(d),done=tot>=d.q,c=d.c,have=S.barn[c]||0,left=Math.max(1,Math.ceil((d.end-Date.now())/6e4))+' min',fz=(d.solo?0:PARTS.filter(p=>p.id!==me&&+p.n>0).length)+(o.n?1:0);
+  return `<div class="mr ord${done?' ok':''}"><div class="mi"><img alt="" src="${uri([0,0,60,60],cropBody(c,3))}"></div><div class="mt"><b>Encomenda grande: ${d.q} ${CROPS[c].n.toLowerCase()}</b><div class="mbar"><i style="width:${Math.min(100,Math.round(tot/d.q*100))}%"></i><span class="num">${tot}/${d.q}</span></div><small>${d.solo?'Offline: encomenda menor. ':'Juntos: '+fz+' fazenda'+(fz===1?'':'s')+'. '}Você deu ${o.n} · acaba em ${left}</small><div class="mrw"><span class="rc"><i class="coin sm"></i>${d.unit} cada</span>${o.cl?'<span class="tag">Recebido</span>':done?(o.n?'<button data-ordget="1">Receber parte</button>':'<span class="tag">Completa</span>'):`<button data-ord="10" ${have?'':'disabled'}>Dar 10</button><button data-ord="all" ${have?'':'disabled'}>Tudo (${have})</button>`}</div></div></div>`}
+function renderOrd(){if(!$('#vFarm').hidden)renderMissions();if(PANEL==='sell')renderPanel()}
+function openProfile(){const st=stars(),nx=REPT[st],l=lvl(),nj=needJobs(l+1);$('#ov').hidden=false;
+  $('#modal').innerHTML=`<div class="ph"><h2>Seu perfil</h2><button class="ghost x" id="wClose" aria-label="Fechar">✕</button></div>
+  <p class="stars big" aria-label="${st} de 5 estrelas">${starTxt(st)}</p><p>Reputação: <b>${S.rep||0} pontos</b>${nx!=null?` · próxima estrela com ${nx}`:' · máxima!'}. Com ${st} estrela${st>1?'s':''} você pode cobrar até <b>${priceCap()} moedas</b> por canteiro.</p>
+  <p>Serviços feitos para vizinhos: <b>${S.jd||0}</b> · marmitas: <b>${S.food||0}</b>${S.prof?` · profissão: <b>${PROF[S.prof].n}</b>`:''}</p>
+  ${nj?`<p class="${(S.jd||0)>=nj?'up':'down'}"><b>Para chegar ao nível ${l+1} você precisa ter feito ${nj} serviços</b> (tem ${S.jd||0}). O XP extra fica guardado até lá.</p>`:''}
+  <h3>Profissão</h3>${l<4?'<p class="empty">Libera no nível 4. Cada profissão faz melhor um tipo de serviço nas fazendas dos vizinhos.</p>':`<div class="pg">${Object.keys(PROF).map(k=>`<button class="pcard${S.prof===k?' on':''}" data-prof="${k}" ${S.prof===k?'disabled':''}><b>${PROF[k].n}</b><small>${PROF[k].d}</small><em>${S.prof===k?'Sua profissão':S.prof?'Trocar: 200 moedas':'Escolher grátis'}</em></button>`).join('')}</div>`}
+  <p class="empty">Na especialidade, cada serviço para vizinhos paga +50%, dá XP e reputação em dobro. Na sua própria fazenda não muda nada.</p>
+  <h3>Como ganhar reputação</h3><ul class="how"><li>Serviço na fazenda de um vizinho: +1, mais 1 a cada 2 canteiros e +1 se completar</li><li>Encomenda grande: +2 · ajudar a vila: +1</li><li>Estrelas liberam animais, construções e árvores na loja</li></ul>`}
 
 /* ================= desenhos (SVG → imagens) ================= */
 const f1=n=>(+n).toFixed(1),pts=a=>a.map(p=>f1(p[0])+','+f1(p[1])).join(' ');
@@ -450,7 +538,9 @@ function cropBody(c,st){if(st<3)return SPR[st](c);const col=CROPS[c].c,lf='#3f9a
     milho:`<path d="M30 56 V6" stroke="${lf2}" stroke-width="5"/><path d="M30 48 Q12 40 6 50 M30 38 Q48 30 54 40" stroke="${lf}" stroke-width="6" fill="none"/><ellipse cx="38" cy="22" rx="8" ry="15" fill="${col}"/><path d="M32 30 Q34 12 46 10" stroke="${lf}" stroke-width="4" fill="none"/>`,
     cenoura:`<path d="M30 30 Q20 6 12 10 M30 30 Q30 2 30 4 M30 30 Q40 6 48 10" stroke="${lf}" stroke-width="6" fill="none"/><ellipse cx="30" cy="40" rx="13" ry="14" fill="${col}"/><path d="M22 38 H30 M26 46 H36" stroke="#c45a10" stroke-width="2.5"/>`,
     tomate:`<circle cx="30" cy="32" r="22" fill="${lf}"/><circle cx="20" cy="26" r="8" fill="${col}"/><circle cx="39" cy="30" r="8" fill="${col}"/><circle cx="28" cy="43" r="8" fill="${col}"/><circle cx="18" cy="23" r="2.5" fill="#fff" opacity=".6"/>`,
-    morango:`<path d="M6 50 Q20 26 30 46 Q40 26 54 50Z" fill="${lf}"/>${[[17,40],[30,34],[43,40]].map(([x,y])=>`<path d="M${x-8} ${y} Q${x} ${y-5} ${x+8} ${y} Q${x+5} ${y+13} ${x} ${y+15} Q${x-5} ${y+13} ${x-8} ${y}Z" fill="${col}"/>`).join('')}`}[c]}
+    morango:`<path d="M6 50 Q20 26 30 46 Q40 26 54 50Z" fill="${lf}"/>${[[17,40],[30,34],[43,40]].map(([x,y])=>`<path d="M${x-8} ${y} Q${x} ${y-5} ${x+8} ${y} Q${x+5} ${y+13} ${x} ${y+15} Q${x-5} ${y+13} ${x-8} ${y}Z" fill="${col}"/>`).join('')}`,
+    girassol:`<path d="M30 58 V22" stroke="${lf2}" stroke-width="4"/><path d="M30 46 Q16 38 13 46 Q22 52 30 46Z M30 40 Q44 32 47 40 Q38 46 30 40Z" fill="${lf}"/>${[0,45,90,135,180,225,270,315].map(a=>`<ellipse cx="30" cy="6" rx="4.5" ry="8" fill="${col}" transform="rotate(${a} 30 17)"/>`).join('')}<circle cx="30" cy="17" r="7" fill="#6b4425"/>`,
+    abobora:`<path d="M6 50 Q14 28 22 40 M54 50 Q46 28 38 40" stroke="${lf}" stroke-width="5" fill="none"/><ellipse cx="21" cy="42" rx="10" ry="12" fill="${col}"/><ellipse cx="39" cy="42" rx="10" ry="12" fill="${col}"/><ellipse cx="30" cy="42" rx="10" ry="13" fill="#f39a3a"/><path d="M30 30 q2 -7 7 -8" stroke="${lf2}" stroke-width="3" fill="none"/>`}[c]}
 const PICON={laranja:`<circle cx="0" cy="1" r="7" fill="#f59a1f"/><path d="M0 -5 q4 -5 7 -3 q-2 4 -7 3" fill="#3f9a2c"/>`,limao:`<ellipse cx="0" cy="1" rx="8" ry="6" fill="#d7e84a" stroke="#a9b82a"/>`,cereja:`<path d="M-3 -8 q3 2 0 9 M3 -8 q1 4 3 8" stroke="#3f9a2c" stroke-width="1.5" fill="none"/><circle cx="-3" cy="3" r="4.5" fill="#c2183c"/><circle cx="5" cy="3" r="4.5" fill="#c2183c"/>`,pessego:`<circle cx="0" cy="1" r="7.5" fill="#f7a072"/><path d="M0 -6 q-2 6 0 14" stroke="#e07a4a" stroke-width="1.2" fill="none"/>`,ovo:`<ellipse cx="0" cy="1" rx="6" ry="8" fill="#f3e6c4" stroke="#c9b58a" stroke-width="1.5"/>`,la:`<circle cx="-4" cy="1" r="5" fill="#fff" stroke="#bbb"/><circle cx="4" cy="1" r="5" fill="#fff" stroke="#bbb"/><circle cx="0" cy="-4" r="5" fill="#fff" stroke="#bbb"/>`,leite:`<path d="M-3 -9 h6 v4 l3 4 v10 h-12 v-10 l3 -4z" fill="#fff" stroke="#8aa" stroke-width="1.5"/><rect x="-5" y="1" width="10" height="4" fill="#4fb3e8"/>`,maca:`<circle cx="0" cy="2" r="7" fill="#e0352b"/><path d="M0 -4 q4 -6 7 -4 q-2 4 -7 4" fill="#3f9a2c"/>`,trufa:`<path d="M-7 3 q-1 -9 7 -9 q8 0 7 9 q-7 5 -14 0z" fill="#6b4425"/><circle cx="-2" cy="-1" r="1.2" fill="#a87445"/><circle cx="3" cy="1" r="1" fill="#a87445"/>`};
 const TOOLIC={arar:'<path d="M14 -27 L30 -50" stroke="#8a5a34" stroke-width="4"/><path d="M26 -56 L38 -52 L32 -44Z" fill="#7d8790"/>',plantar:'<path d="M8 -30 h14 l-2 12 h-10z" fill="#c9a26b"/><circle cx="15" cy="-32" r="3" fill="#e9d79a"/>',regar:'<rect x="12" y="-34" width="16" height="13" rx="3" fill="#2f7ad1"/><path d="M28 -30 L38 -36" stroke="#2f7ad1" stroke-width="4"/>',colher:'<path d="M6 -30 h20 l-3 12 h-14z" fill="#b07a4a"/><circle cx="12" cy="-31" r="4" fill="#e0352b"/><circle cx="20" cy="-31" r="4" fill="#f2b632"/>',cuidar:'<path d="M8 -32 h16 l-2 12 h-12z" fill="#7d8790"/><path d="M9 -32 q7 -8 14 0" stroke="#5a6470" stroke-width="2" fill="none"/><circle cx="16" cy="-32" r="4" fill="#e8b830"/>'};
 const farmerBody=t=>`<defs><pattern id="pl" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#d9483a"/><path d="M0 2h8M2 0v8" stroke="#f6e6c8" stroke-width="1.6" opacity=".8"/></pattern></defs><ellipse cx="0" cy="0" rx="14" ry="6" fill="rgba(0,0,0,.25)"/><rect x="-8" y="-26" width="7" height="24" rx="3" fill="#3b5a8a"/><rect x="1" y="-26" width="7" height="24" rx="3" fill="#2f4a75"/><rect x="-9" y="-5" width="9" height="5" rx="2" fill="#5a3a1e"/><rect x="1" y="-5" width="9" height="5" rx="2" fill="#5a3a1e"/><rect x="-12" y="-50" width="24" height="27" rx="7" fill="url(#pl)"/><rect x="-17" y="-47" width="6" height="19" rx="3" fill="#d9483a"/><circle cx="-14" cy="-27" r="3.5" fill="#f1c29a"/><circle cx="0" cy="-60" r="11" fill="#f1c29a"/><circle cx="4" cy="-61" r="1.6" fill="#2b2116"/><circle cx="-3" cy="-61" r="1.6" fill="#2b2116"/><path d="M-2 -55 Q1 -53 4 -55" stroke="#9a5a3a" stroke-width="1.5" fill="none"/><ellipse cx="0" cy="-67" rx="18" ry="5" fill="#e2b85a"/><path d="M-10 -67 Q0 -84 10 -67Z" fill="#e8c46a"/><path d="M-10 -68 H10" stroke="#c8402f" stroke-width="2.5"/><rect x="11" y="-47" width="6" height="19" rx="3" fill="#c23b2e"/><circle cx="14" cy="-27" r="3.5" fill="#f1c29a"/>${t?TOOLIC[t]:''}`;
@@ -480,6 +570,7 @@ function forestFor(A){if(FOREST.side===A.side)return FOREST.list;const L=[];let 
 const tractorImg=f=>getImg('tr:'+f,[-40,-66,80,72],tractorBody(f));
 const crouchImg=(t,f)=>getImg('k:'+t+f,[-34,-96,76,104],crouchBody(t,f));
 const picon=p=>getImg('p:'+p,[-10,-10,20,20],PICON[p]);
+const pestImg=k=>getImg('pe:'+k,[-24,-30,48,34],k==='corvo'?'<ellipse cx="0" cy="2" rx="16" ry="4" fill="rgba(0,0,0,.25)"/><g><ellipse cx="-6" cy="-10" rx="10" ry="7" fill="#1e1e24"/><circle cx="4" cy="-16" r="6" fill="#1e1e24"/><path d="M9 -17 l7 2 l-7 2z" fill="#f2b632"/><circle cx="5" cy="-17" r="1.4" fill="#fff"/><path d="M-14 -12 l-8 -8 l10 3z" fill="#2b2b33"/><path d="M-4 -4 v5 M0 -4 v5" stroke="#f2b632" stroke-width="1.5"/></g><g transform="translate(12 -2) scale(.7)"><ellipse cx="-6" cy="-10" rx="10" ry="7" fill="#2b2b33"/><circle cx="4" cy="-16" r="6" fill="#2b2b33"/><path d="M9 -17 l7 2 l-7 2z" fill="#f2b632"/></g>':'<ellipse cx="0" cy="2" rx="18" ry="4" fill="rgba(0,0,0,.2)"/><path d="M-16 0 q-2 -14 4 -22 q0 12 4 22z M-6 0 q-4 -18 2 -26 q2 14 4 26z M4 0 q0 -16 8 -22 q-4 12 -2 22z M10 0 q4 -12 10 -14 q-6 6 -6 14z" fill="#5b8f1e" stroke="#3d6512" stroke-width="1"/><circle cx="-4" cy="-24" r="3" fill="#c8e060"/>');
 const thumb=k=>{const [vb,b]=ART[k](1);return uri(vb,b)};
 
 /* ================= mapa isométrico em canvas ================= */
@@ -580,11 +671,13 @@ function drawView(V,st,now){
   // marcadores por cima
   for(const p of plots){const [x,y]=isoP(p.x,p.y);if(!vis(x,y))continue;
     if(p.s==='plantado'&&!ready(p)&&!thirsty(p)&&z>.55){ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(x-14,y+2,28,5);ctx.fillStyle='#f2b632';ctx.fillRect(x-13,y+3,26*frac(p),3)}
+    if(p.pest){const bb=Math.sin(now/180+p.x)*2,cy=y-6+bb;drawImgAt(ctx,pestImg(p.pest.k),x,cy+12,1);if(z>.5){const t=fmtS((p.pest.t+PEST_T-now)/1000);ctx.font='800 10px Nunito,sans-serif';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.6)';ctx.strokeText(t,x,y+26);ctx.fillStyle='#ffd0c8';ctx.fillText(t,x,y+26)}}
     if(thirsty(p)){const bb=Math.sin(now/220+p.x)*1.5,cy=y-14+bb;ctx.fillStyle='#fff';ctx.strokeStyle='#2f7ad1';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,cy,10,0,7);ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(x-3,cy+9);ctx.lineTo(x,cy+15);ctx.lineTo(x+3,cy+9);ctx.fill();ctx.fillStyle='#4fb3e8';ctx.beginPath();ctx.moveTo(x,cy-6);ctx.quadraticCurveTo(x+6,cy+3,x,cy+6);ctx.quadraticCurveTo(x-6,cy+3,x,cy-6);ctx.fill()}
     const q=V.q?V.q(p.x+','+p.y):0;if(q){ctx.fillStyle='#2b2116';ctx.beginPath();ctx.arc(x,y+16,8,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#fff';ctx.font='800 10px Nunito,sans-serif';ctx.textAlign='center';ctx.fillText(q,x,y+20)}}
   for(const it of items){const c=CAT[it.k];if(!c.feed&&!c.fruit)continue;const [w,h]=fp(it.k),[gx,gy]=isoP(it.x+w/2,it.y+h/2);if(!vis(gx,gy))continue;const top=gy+artOf(it.k).vb[1]-4;
     const bub=(ic,sc)=>{ctx.fillStyle='#fff';ctx.strokeStyle='#2b2116';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(gx,top-8,11,0,7);ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(gx-4,top+1);ctx.lineTo(gx,top+7);ctx.lineTo(gx+4,top+1);ctx.fill();if(ic)drawImgAt(ctx,ic,gx,top-8+(sc?6:0),sc||.9)};
-    if(c.feed){if(itemReady(it))bub(picon(c.p));else if(!it.f)bub(getImg('fi:'+c.feed,[-30,-30,60,60],`<g transform="translate(-30 -30)">${cropBody(c.feed,3)}</g>`),.33);else if(z>.55){ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(gx-14,top,28,5);ctx.fillStyle='#8fd3f4';ctx.fillRect(gx-13,top+1,26*itemFrac(it),3)}}
+    if(c.feed&&it.sick)bub(getImg('sick',[-10,-10,20,20],'<rect x="-3" y="-8" width="6" height="16" rx="1" fill="#e0352b"/><rect x="-8" y="-3" width="16" height="6" rx="1" fill="#e0352b"/>'));
+    else if(c.feed){if(itemReady(it))bub(picon(c.p));else if(!it.f)bub(getImg('fi:'+c.feed,[-30,-30,60,60],`<g transform="translate(-30 -30)">${cropBody(c.feed,3)}</g>`),.33);else if(z>.55){ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(gx-14,top,28,5);ctx.fillStyle='#8fd3f4';ctx.fillRect(gx-13,top+1,26*itemFrac(it),3)}}
     const q=V.q?V.q(it.id):0;if(q){ctx.fillStyle='#2b2116';ctx.beginPath();ctx.arc(gx+14,gy-6,8,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.font='800 10px Nunito,sans-serif';ctx.textAlign='center';ctx.fillText(q,gx+14,gy-2)}}
   if(V.overlay)V.overlay(ctx,vis,now);
   // fantasma de posicionamento
@@ -600,7 +693,7 @@ const F={x:0,y:0,dir:1,tool:'',bob:0,q:[],busy:false};MV.farmer=F;
 [F.x,F.y]=isoP(28.5,29);
 const tkey=(x,y)=>x+','+y,plotAt=(st,x,y)=>(st.plots||[]).find(p=>p.x===x&&p.y===y),itemById=id=>S.items.find(i=>i.id===id);
 function projT(x,y){const o=MV.occ.get(tkey(x,y));let p=o&&o.t==='p'?{...o.o}:{s:'vazio'};for(const j of F.q){if(j.it||j.x!==x||j.y!==y)continue;p=j.t==='arar'?{s:'arado'}:j.t==='plantar'?{s:'plantado',c:j.c,w:Date.now(),wt:0}:j.t==='regar'?{...p,lw:Date.now()}:{s:'grama'}}return p}
-function actionAt(x,y){const o=MV.occ.get(tkey(x,y));if(o&&o.t==='i')return null;const p=projT(x,y);if(p.s==='vazio')return null;if(p.s==='grama')return 'arar';if(p.s==='arado')return 'plantar';if(ready(p))return 'colher';if(thirsty(p))return 'regar';return null}
+function actionAt(x,y){const o=MV.occ.get(tkey(x,y));if(o&&o.t==='i')return null;const p=projT(x,y);if(p.s==='vazio')return null;if(p.pest)return p.pest.k==='erva'?'limpar':null;if(p.s==='grama')return 'arar';if(p.s==='arado')return 'plantar';if(ready(p))return 'colher';if(thirsty(p))return 'regar';return null}
 function eligAt(x,y,a){const o=MV.occ.get(tkey(x,y));if(o&&o.t==='i')return false;const p=projT(x,y);return p.s!=='vazio'&&elig(p,a)}
 MV.q=k=>F.q.filter(j=>j.it?j.it===k:tkey(j.x,j.y)===k).length;
 MV.hl=()=>null;
@@ -619,13 +712,14 @@ MV.overlay=(ctx,vis,now)=>{const seen=new Set();
     if(x>=0&&y>=0&&x<N&&y<N&&!(o&&o.t==='i')&&(inArea(S,x,y)||o)){const ok=!!actionAt(x,y);poly(ctx,[isoP(x,y),isoP(x+1,y),isoP(x+1,y+1),isoP(x,y+1)],ok?'rgba(255,255,255,.28)':'rgba(200,64,47,.18)',ok?'#fff':'#c8402f',2)}}};
 function enqueueTile(x,y,quiet){const say=m=>{if(!quiet)toast(m)};
   const a=actionAt(x,y),p=projT(x,y);
-  if(!a){if(p.s==='vazio')return;say(p.s==='plantado'?CROPS[p.c].n+' crescendo — falta '+fmtS(CROPS[p.c].t-(Date.now()-p.w)/1000)+'.':'Nada para fazer aqui agora.');return}
+  if(!a){if(p.s==='vazio')return;if(p.pest){say('Corvos! Só um vizinho consegue espantar. Toque em SOS para pedir ajuda — falta '+pestLeft(p)+'. Espantalhos evitam corvos.');if(!quiet)openSos();return}say(p.s==='plantado'?CROPS[p.c].n+' crescendo — falta '+fmtS(CROPS[p.c].t-(Date.now()-p.w)/1000)+'.':'Nada para fazer aqui agora.');return}
   if(a==='plantar'){if(CROPS[seed].lv>lvl()){say(CROPS[seed].n+' libera no nível '+CROPS[seed].lv+'.');return}
     const used=F.q.filter(j=>j.t==='plantar'&&j.c===seed).length;
-    if((S.seeds[seed]||0)-used<=0){const pr=CROPS[seed].seed;if(S.coins<pr){say('Moedas insuficientes para comprar semente de '+CROPS[seed].n.toLowerCase()+' ('+pr+').');return}
+    if((S.seeds[seed]||0)-used<=0){if(CROPS[seed].rare){say('Acabaram as sementes de '+CROPS[seed].n.toLowerCase()+'. Sementes raras vêm como pagamento de vizinhos de nível 4 ou mais.');return}const pr=CROPS[seed].seed;if(S.coins<pr){say('Moedas insuficientes para comprar semente de '+CROPS[seed].n.toLowerCase()+' ('+pr+').');return}
       S.coins-=pr;S.seeds[seed]=(S.seeds[seed]||0)+1;floatW(isoP(x+.5,y-.3),'-'+pr);save();renderTop();renderDock()}}
   push({x,y,t:a,c:seed},quiet)}
 function enqueueItem(it,quiet){const c=CAT[it.k],say=m=>{if(!quiet)toast(m)};if(!c.feed&&!c.fruit)return;
+  if(it.sick){if(it.vet)say('O veterinário está a caminho — chega em '+fmtS((it.vet-Date.now())/1000)+'.');else{say(c.n+' está doente. Só um tratador ou o veterinário da vila cura.');if(!quiet)openSos()}return}
   if(F.q.some(j=>j.it===it.id)){say('Já está na fila.');return}
   if(c.feed){if(itemReady(it))return push({it:it.id,t:'cuidar'},quiet);
     if(it.f){say(c.n+' está produzindo — falta '+fmtS(itemT(it)*(1-itemFrac(it)))+'.');return}
@@ -633,7 +727,8 @@ function enqueueItem(it,quiet){const c=CAT[it.k],say=m=>{if(!quiet)toast(m)};if(
     return push({it:it.id,t:'cuidar',feed:c.feed},quiet)}
   if(!itemReady(it)){say('As frutas ainda não estão maduras — falta '+fmtS(itemT(it)*(1-itemFrac(it)))+'.');return}
   push({it:it.id,t:'colher'},quiet)}
-function push(j,quiet){if(F.q.length>=120){if(!quiet)toast('Fila cheia — espere o fazendeiro.');return}F.q.push(j);dirty=true;if(!F.busy)runQueue()}
+function push(j,quiet){if(F.q.length>=120){if(!quiet)toast('Fila cheia — espere o fazendeiro.');return}
+  if(energy()<1){if(!quiet)toast('Sem energia! Coma uma marmita, espere recarregar ou trabalhe para um vizinho (não gasta energia e dá marmita).');return}S.en--;renderTop();F.q.push(j);dirty=true;if(!F.busy)runQueue()}
 function walkTo(x,y){return new Promise(res=>{const sx=F.x,sy=F.y,d=Math.hypot(x-sx,y-sy),dur=Math.max(90,d/230*1000),t0=performance.now(),red=matchMedia('(prefers-reduced-motion: reduce)').matches;if(Math.abs(x-sx)>1)F.dir=x>sx?1:-1;
   const step=now=>{const k=red?1:Math.min(1,(now-t0)/dur);F.x=sx+(x-sx)*k;F.y=sy+(y-sy)*k;F.bob=k<1?-Math.abs(Math.sin(k*d/10))*2.5:0;dirty=true;if(k<1)requestAnimationFrame(step);else res()};requestAnimationFrame(step)})}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -642,16 +737,17 @@ async function runQueue(){F.busy=true;
     if(!j.it){[tx,ty]=isoP(j.x,j.y+1);tx-=2}
     else{const it=itemById(j.it);if(!it){F.q.shift();continue}const [w,h]=fp(it.k);[tx,ty]=isoP(it.x,it.y+h);tx-=4}
     F.tool=j.t;await walkTo(tx,ty);F.dir=1;
-    F.bob=0;const dur=j.t==='arar'||j.t==='regar'?2000:1000;F.work={t:j.t,t0:performance.now(),dur};await wait(dur);F.work=null;dirty=true;
+    F.bob=0;const dur=j.t==='arar'?(S.tl.arado?1000:2000):j.t==='regar'?(S.tl.regador?1000:2000):j.t==='limpar'?1500:1000;F.work={t:j.t,t0:performance.now(),dur};await wait(dur);F.work=null;dirty=true;
     F.q.shift();j.it?actItem(j):actTile(j)}
   F.tool='';F.busy=false;dirty=true}
 function actTile(j){const {x,y}=j,o=MV.occ.get(tkey(x,y)),at=isoP(x+.5,y);if(o&&o.t==='i')return;const p=o&&o.o;
   if(!p||!elig(p,j.t))return;
   if(j.t==='arar'){p.s='arado';gainXp(1);floatW(at,'+1 XP');track('arar')}
+  else if(j.t==='limpar'){delete p.pest;gainXp(1);floatW(at,'Limpo!');track('limpar');if(isOn)presence()}
   else{
     if(j.t==='plantar'){if(!(S.seeds[j.c]>0))return;S.seeds[j.c]--;p.s='plantado';p.c=j.c;p.w=Date.now();delete p.lw;gainXp(1);floatW(at,'+1 XP');track('plantar',j.c)}
-    else if(j.t==='regar'){p.lw=Date.now();gainXp(2);floatW(at,'+2 XP');track('regar')}
-    else{if(!roomFor(2))return;track('colher',p.c);S.barn[p.c]=(S.barn[p.c]||0)+2;floatW(at,'+2 '+CROPS[p.c].n);gainXp(CROPS[p.c].xp);p.s='grama';delete p.c;delete p.w;delete p.wt;delete p.lw}}
+    else if(j.t==='regar'){const x=S.tl.regador?3:2;p.lw=Date.now();gainXp(x);floatW(at,'+'+x+' XP');track('regar')}
+    else{const q=S.tl.cesta?3:2;if(!roomFor(q))return;track('colher',p.c);S.barn[p.c]=(S.barn[p.c]||0)+q;floatW(at,'+'+q+' '+CROPS[p.c].n);gainXp(CROPS[p.c].xp);p.s='grama';delete p.c;delete p.w;delete p.wt;delete p.lw}}
   save();renderAll()}
 function actItem(j){const it=itemById(j.it);if(!it)return;const c=CAT[it.k],[w,h]=fp(it.k),at=isoP(it.x+w/2,it.y+h/2-.8);
   if(c.feed){if(itemReady(it)){if(!roomFor(1))return;S.barn[c.p]=(S.barn[c.p]||0)+1;it.f=0;gainXp(4);floatW(at,'+1 '+PROD[c.p].n);track('recolher',c.p)}
@@ -667,9 +763,12 @@ const CHAIN=[
   ['plantar','cenoura',5,'Plante 5 cenouras',40,10],['colocar','aprisco',1,'Construa um aprisco',40,10],['colocar','ovelha',1,'Compre uma ovelha',50,10],['ganhar','',200,'Ganhe 200 moedas vendendo',60,15],['recolher','la',3,'Recolha 3 lãs',60,15],
   ['campos','',16,'Tenha 16 campos',60,15],['nivel','',3,'Chegue ao nível 3',70,0],['plantar','tomate',6,'Plante 6 tomates',60,15],['colocar','laranjeira',1,'Plante uma laranjeira',50,10],
   ['colocar','estabulo',1,'Construa um estábulo',60,12],['colocar','vaca',1,'Compre uma vaca',80,15],['recolher','leite',3,'Recolha 3 leites',90,20],['frutas','',6,'Colha 6 frutas',60,15],['celeiro','',2,'Melhore o celeiro ao nível 2',100,20],['trabalho','',1,'Trabalhe na fazenda de um vizinho',80,20],
-  ['nivel','',4,'Chegue ao nível 4',100,0],['plantar','morango',6,'Plante 6 morangos',90,20],['colocar','chiqueiro',1,'Construa um chiqueiro',80,15],['colocar','porco',1,'Compre um porco',120,20],['recolher','trufa',2,'Encontre 2 trufas',150,30]];
+  ['nivel','',4,'Chegue ao nível 4',100,0],['plantar','morango',6,'Plante 6 morangos',90,20],['colocar','chiqueiro',1,'Construa um chiqueiro',80,15],['colocar','porco',1,'Compre um porco',120,20],['recolher','trufa',2,'Encontre 2 trufas',150,30],
+  ['trabalho','',3,'Faça 3 serviços para vizinhos',120,25],['encomenda','',10,'Dê 10 itens a uma encomenda grande',120,25],['fora','',10,'Trabalhe 10 canteiros em fazendas de vizinhos',150,30],['vizinhos','',2,'Ajude 2 vizinhos diferentes no mesmo dia',150,30],['limpar','',3,'Limpe 3 pragas (suas ou de vizinhos)',100,20]];
 const mdef=a=>({ev:a[0],k:a[1],n:a[2],t:a[3],c:a[4],x:a[5]});
-function genMission(){const l=lvl(),g=(S.ms.gen=(S.ms.gen||0)+1),r=((g*9301+49297)%233280)/233280,cr=Object.keys(CROPS).filter(c=>CROPS[c].lv<=l),c=cr[Math.floor(r*cr.length)]||'trigo',an=S.items.filter(i=>CAT[i.k]&&CAT[i.k].feed),pick=Math.floor(r*997)%6;
+function genMission(){const l=lvl(),g=(S.ms.gen=(S.ms.gen||0)+1),r=((g*9301+49297)%233280)/233280,cr=BUY.filter(c=>CROPS[c].lv<=l),c=cr[Math.floor(r*cr.length)]||'trigo',an=S.items.filter(i=>CAT[i.k]&&CAT[i.k].feed),pick=Math.floor(r*997)%8;
+  if(pick===6)return {ev:'trabalho',k:'',n:1+Math.floor(l/3),t:`Faça ${1+Math.floor(l/3)} serviço${l>=3?'s':''} para vizinhos`,c:50+l*15,x:12+l*3};
+  if(pick===7)return {ev:'encomenda',k:'',n:5+l*2,t:`Dê ${5+l*2} itens a encomendas grandes`,c:40+l*15,x:10+l*3};
   if(pick===0)return {ev:'colher',k:c,n:4+l*2,t:`Colha ${4+l*2} campos de ${CROPS[c].n.toLowerCase()}`,c:30+l*15,x:8+l*3};
   if(pick===1)return {ev:'vender',k:c,n:6+l*3,t:`Venda ${6+l*3} ${CROPS[c].n.toLowerCase()}`,c:30+l*12,x:6+l*2};
   if(pick===2&&an.length){const a=CAT[an[g%an.length].k];return {ev:'recolher',k:a.p,n:2+l,t:`Recolha ${2+l} ${PROD[a.p].n.toLowerCase()}`,c:40+l*15,x:10+l*3}}
@@ -693,7 +792,7 @@ function collectTractor(){const t=trState();if(t.st!=='back')return;const c=t.lo
   S.coins+=c;t.st='home';t.loads=[];const h=trHome();floatW([h[0],h[1]-60],'+'+c+' moedas');if(x)gainXp(x);save();renderAll();toast('O trator voltou! +'+c+' moedas'+(x?' · +'+x+' XP':''))}
 const ACTING={arar:'arando',plantar:'plantando',regar:'regando',colher:'colhendo'};
 MV.helpers=now=>{if(!db||!me)return [];const out=[];JOBS.filter(j=>j.owner===me&&j.status==='andamento'&&j.worker).forEach((j,k)=>{const d=j.done||[],last=d[d.length-1];let pos;
-  if(last){const [x,y]=last.split(',').map(Number);pos=isoP(x,y+1)}else{const p=S.plots.find(q=>elig(q,j.action))||S.plots[k];if(!p)return;pos=isoP(p.x,p.y+1)}
+  const li=last&&S.items.find(i=>i.id===last);if(li)pos=isoP(li.x,li.y+2);else if(last){const [x,y]=last.split(',').map(Number);pos=isoP(x,y+1)}else{const p=S.plots.find(q=>elig(q,j.action))||S.plots[k];if(!p)return;pos=isoP(p.x,p.y+1)}
   out.push({id:j.worker,name:who(j.worker,'Vizinho'),x:pos[0]-4+k*6,y:pos[1],b:-Math.abs(Math.sin(now/220+k))*2.5,act:ACTING[j.action]})});return out};
 MV.tractor=now=>{const t=trState(),[hx,hy]=trHome(),[ax,ay]=(()=>{const A=areaOf(S);return isoP(A.x0-2.4,A.y0-16)})();
   if(t.st!=='away')return {x:hx,y:hy,dir:-1,f:Math.floor(now/400)%2,d:fromIso(hx,hy).reduce((a,b)=>a+b)};
@@ -706,13 +805,14 @@ function claimMission(i){const m=S.ms.act[i];if(!m||mprog(m)<m.d.n)return;S.ms.a
 function skipMission(i){const m=S.ms.act[i];if(!m)return;S.ms.act.splice(i,1);S.ms.act.push(m);m.skipped=1;renderMissions()}
 const STAR='<svg viewBox="0 0 40 40"><path d="M20 4 l5 11 l12 1 l-9 8 l3 12 l-11 -6 l-11 6 l3 -12 l-9 -8 l12 -1z" fill="#f2b632" stroke="#b9831c" stroke-width="2"/></svg>';
 function micon(d){if(CROPS[d.k])return `<img alt="" src="${uri([0,0,60,60],cropBody(d.k,3))}">`;if(PROD[d.k])return `<img alt="" src="${uri([-10,-10,20,20],PICON[d.k])}">`;if(CAT[d.k]&&ART[d.k])return `<img alt="" src="${thumb(d.k)}">`;
-  return {arar:ICON.arar,regar:ICON.regar,alimentar:ICON.cuidar,nivel:STAR,campos:`<img alt="" src="${thumb('canteiro')}">`,ganhar:'<i class="coin big"></i>',colocar_g:`<img alt="" src="${thumb('flores')}">`,trabalho:ICON.move}[d.ev]||STAR}
+  return {arar:ICON.arar,regar:ICON.regar,alimentar:ICON.cuidar,nivel:STAR,campos:`<img alt="" src="${thumb('canteiro')}">`,ganhar:'<i class="coin big"></i>',colocar_g:`<img alt="" src="${thumb('flores')}">`,trabalho:ICON.move,vizinhos:ICON.move,fora:ICON.arar,encomenda:ICON.sell,limpar:ICON.limpar}[d.ev]||STAR}
 let misOpen=innerWidth>600;
 function renderMissions(){const el=$('#mis');if(!el||!S.ms)return;const ready=S.ms.act.filter(m=>mprog(m)>=m.d.n).length;
   el.classList.toggle('min',!misOpen);
-  el.innerHTML=`<button class="mh" id="misT" aria-expanded="${misOpen}"><span>Missões</span>${ready?`<i class="rdy">${ready}</i>`:''}<small>${trState().st==='away'?'Trator volta em '+fmtS(trLeft()):trState().st==='back'?'Trator voltou!':S.ms.done+' feitas'}</small><b>${misOpen?'−':'+'}</b></button>`+(misOpen&&trState().st==='back'?`<div class="mr ok"><div class="mi"><i class="coin big"></i></div><div class="mt"><b>O trator voltou com a recompensa!</b><div class="mrw"><span class="rc"><i class="coin sm"></i>${S.tr.loads.reduce((a,l)=>a+l.c,0)}</span><span class="rx">+${S.tr.loads.reduce((a,l)=>a+(l.x||0),0)} XP</span><button id="trGet">Receber</button></div></div></div>`:'')+(misOpen?S.ms.act.map((m,i)=>{const p=mprog(m),ok=p>=m.d.n;return `<div class="mr${ok?' ok':''}"><div class="mi">${micon(m.d)}</div><div class="mt"><b>${esc(m.d.t)}</b><div class="mbar"><i style="width:${Math.round(p/m.d.n*100)}%"></i><span class="num">${p}/${m.d.n}</span></div><div class="mrw"><span class="rc"><i class="coin sm"></i>${m.d.c}</span>${m.d.x?`<span class="rx">+${m.d.x} XP</span>`:''}${ok?`<button data-claim="${i}" ${trState().st==='away'?'disabled':''}>${trState().st==='away'?'Trator na estrada':'Entregar no trator'}</button>`:`<button class="sk" data-skip="${i}" title="Deixar para depois">Depois</button>`}</div></div></div>`}).join(''):'');
+  const html=`<button class="mh" id="misT" aria-expanded="${misOpen}"><span>Missões</span>${ready?`<i class="rdy">${ready}</i>`:''}<small>${trState().st==='away'?'Trator volta em '+fmtS(trLeft()):trState().st==='back'?'Trator voltou!':S.ms.done+' feitas'}</small><b>${misOpen?'−':'+'}</b></button>`+(misOpen?ordHtml():'')+(misOpen&&trState().st==='back'?`<div class="mr ok"><div class="mi"><i class="coin big"></i></div><div class="mt"><b>O trator voltou com a recompensa!</b><div class="mrw"><span class="rc"><i class="coin sm"></i>${S.tr.loads.reduce((a,l)=>a+l.c,0)}</span><span class="rx">+${S.tr.loads.reduce((a,l)=>a+(l.x||0),0)} XP</span><button id="trGet">Receber</button></div></div></div>`:'')+(misOpen?S.ms.act.map((m,i)=>{const p=mprog(m),ok=p>=m.d.n;return `<div class="mr${ok?' ok':''}"><div class="mi">${micon(m.d)}</div><div class="mt"><b>${esc(m.d.t)}</b><div class="mbar"><i style="width:${Math.round(p/m.d.n*100)}%"></i><span class="num">${p}/${m.d.n}</span></div><div class="mrw"><span class="rc"><i class="coin sm"></i>${m.d.c}</span>${m.d.x?`<span class="rx">+${m.d.x} XP</span>`:''}${ok?`<button data-claim="${i}" ${trState().st==='away'?'disabled':''}>${trState().st==='away'?'Trator na estrada':'Entregar no trator'}</button>`:`<button class="sk" data-skip="${i}" title="Deixar para depois">Depois</button>`}</div></div></div>`}).join(''):'');
+  if(el._h!==html){el._h=html;el.innerHTML=html}
 }
-$('#mis').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='misT'){misOpen=!misOpen;renderMissions();return}if(b.dataset.claim){const [hx,hy]=trHome();MV.cam.x=hx+120;MV.cam.y=hy;dirty=true;deliverMissions()}else if(b.id==='trGet'){const [hx,hy]=trHome();MV.cam.x=hx+120;MV.cam.y=hy;collectTractor()}else if(b.dataset.skip)skipMission(+b.dataset.skip)});
+$('#mis').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='misT'){misOpen=!misOpen;renderMissions();return}if(b.dataset.claim){const [hx,hy]=trHome();MV.cam.x=hx+120;MV.cam.y=hy;dirty=true;deliverMissions()}else if(b.id==='trGet'){const [hx,hy]=trHome();MV.cam.x=hx+120;MV.cam.y=hy;collectTractor()}else if(b.dataset.skip)skipMission(+b.dataset.skip);else if(b.dataset.ord)ordGive(b.dataset.ord);else if(b.dataset.ordget)ordClaim()});
 
 /* ================= construir: loja, mover, vender ================= */
 function tapMain(w,drag){
@@ -730,10 +830,12 @@ function tileFor(w,k){const [fi,fj]=fromIso(w.x,w.y),[ww,hh]=fp(k);return [Math.
 function placeAt(w,drag){const k=placing,c=CAT[k],[ww,hh]=fp(k),[x,y]=tileFor(w,k),say=m=>{if(!drag)toast(m)};
   if(c.lv>lvl()){toast('Precisa do nível '+c.lv);return}
   {const hi=homeInfo(k);if(hi){if(!hi.nb){say('Construa um '+hi.home.toLowerCase()+' primeiro (Loja › Animais).');return}if(hi.na>=hi.cap){say('Seu '+hi.home.toLowerCase()+' está cheio ('+hi.na+'/'+hi.cap+'). Construa outro.');return}}}
+  if(c.rep&&stars()<c.rep){say('Precisa de '+c.rep+' estrelas de reputação. Trabalhe nas fazendas dos vizinhos.');return}
+  if(!matOk(c.mat)){say('Faltam materiais: '+matTxt(c.mat)+'. Eles vêm de serviços para vizinhos.');return}
   if(S.coins<c.cost){say('Moedas insuficientes ('+c.cost+').');return}
   if(!inArea(S,x,y,ww,hh)){say('Fora do seu terreno. Ele cresce a cada nível.');return}
   if(!freeAt(MV,x,y,ww,hh)){say('Esse lugar está ocupado.');return}
-  S.coins-=c.cost;const id=(k==='canteiro'?'p':'i')+(S.nid++);
+  S.coins-=c.cost;matTake(c.mat);const id=(k==='canteiro'?'p':'i')+(S.nid++);
   track('colocar',k);track('colocar_g',c.g);
   if(k==='canteiro'){S.plots.push({id,x,y,s:'grama'});rebuildOcc(MV,S);push({x,y,t:'arar',c:seed},true)}else S.items.push(Object.assign({id,k,x,y},c.fruit?{f:Date.now()}:c.feed?{f:0}:{}));
   rebuildOcc(MV,S);save();renderTop();floatW(isoP(x+ww/2,y),'-'+c.cost);dirty=true}
@@ -756,7 +858,7 @@ function renderMode(){const b=$('#modeBar');if(mode==='tool'){b.hidden=true;$('#
   $('#modeTxt').textContent=mode==='place'?`Colocando: ${CAT[placing].n} (${CAT[placing].cost} moedas) — toque no terreno. Arraste para mover o mapa.`:mode==='move'?(MOVE?'Agora toque no lugar novo.':'Mover: toque no que quer mudar de lugar.'):'Vender: toque no que quer vender (devolve metade do preço).'}
 function renderShop(){const l=lvl();
   $('#shopPop').innerHTML=`<div class="ph"><h3>Loja da fazenda</h3><button class="ghost x" id="shX" aria-label="Fechar">✕</button></div><div class="stabs">${Object.keys(GROUPS).filter(g=>Object.keys(CAT).some(k=>CAT[k].g===g)).map(g=>`<button data-g="${g}" aria-pressed="${g===shopTab}">${GROUPS[g]}</button>`).join('')}</div>
-  <div class="sgrid">${Object.keys(CAT).filter(k=>CAT[k].g===shopTab).map(k=>{const c=CAT[k],lock=c.lv>l;return `<button class="si" data-k="${k}" ${lock?'disabled':''}><img alt="" src="${thumb(k)}"><b>${esc(c.n)}</b><span class="num">${lock?'Nível '+c.lv:c.cost+' moedas'}</span>${c.info?`<small>${esc(c.info)}</small>`:''}${(()=>{const hi=homeInfo(k);if(!hi||lock)return '';return hi.nb?`<em class="hm">${esc(hi.home)}: ${hi.na}/${hi.cap}</em>`:`<em class="hm no">Precisa de ${esc(hi.home.toLowerCase())}</em>`})()}${c.houses&&!lock?`<em class="hm">Você tem ${S.items.filter(i=>i.k===k).length}</em>`:''}</button>`}).join('')}</div><p class="empty">Escolha um item e toque (ou arraste) no terreno quantas vezes quiser. Seu terreno cresce a cada nível. Cada campo comprado é arado pelo fazendeiro e depois da colheita continua seu.</p>`}
+  <div class="sgrid">${Object.keys(CAT).filter(k=>CAT[k].g===shopTab).map(k=>{const c=CAT[k],rl=c.rep&&stars()<c.rep,lock=c.lv>l||rl;return `<button class="si" data-k="${k}" ${lock?'disabled':''}><img alt="" src="${thumb(k)}"><b>${esc(c.n)}</b><span class="num">${c.lv>l?'Nível '+c.lv:rl?c.rep+' estrelas':c.cost+' moedas'}</span>${c.info?`<small>${esc(c.info)}</small>`:''}${c.mat?`<em class="hm${matOk(c.mat)?'':' no'}">${esc(matTxt(c.mat))}</em>`:''}${c.rep&&!rl?`<em class="hm">${starTxt(c.rep).replace(/☆/g,'')}</em>`:''}${(()=>{const hi=homeInfo(k);if(!hi||lock)return '';return hi.nb?`<em class="hm">${esc(hi.home)}: ${hi.na}/${hi.cap}</em>`:`<em class="hm no">Precisa de ${esc(hi.home.toLowerCase())}</em>`})()}${c.houses&&!lock?`<em class="hm">Você tem ${S.items.filter(i=>i.k===k).length}</em>`:''}</button>`}).join('')}</div><p class="empty">Construções pedem materiais e algumas pedem estrelas de reputação: os dois vêm de serviços nas fazendas dos vizinhos. Escolha um item e toque (ou arraste) no terreno quantas vezes quiser. Seu terreno cresce a cada nível. Cada campo comprado é arado pelo fazendeiro e depois da colheita continua seu.</p>`}
 
 /* ================= salvar / avisos ================= */
 let saveT=null;
@@ -765,10 +867,16 @@ function save(){S.upd=Date.now();try{localStorage.setItem('fazendaboa',JSON.stri
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2200)}
 function floatW(w,t){const V=MV,r=V.cv.getBoundingClientRect();if(!r.width)return;const sx=r.left+r.width/2+(w[0]-V.cam.x)*V.cam.z,sy=r.top+r.height/2+(w[1]-V.cam.y)*V.cam.z;
   const f=document.createElement('div');f.className='float';f.textContent=t;f.style.left=(sx-24)+'px';f.style.top=(sy-20)+'px';document.body.appendChild(f);requestAnimationFrame(()=>{f.style.transform='translateY(-44px)';f.style.opacity='0'});setTimeout(()=>f.remove(),1100)}
-function gainXp(n){const l=lvl();S.xp+=n;if(lvl()>l){const a=areaOf(S);toast('Nível '+lvl()+'! Seu terreno cresceu para '+a.side+'×'+a.side+' e há itens novos na loja.');renderDock()}}
+let lockMsg=0;
+function gainXp(n){const l=lvl();S.xp+=n;
+  for(let k=l+1;k<=lvl();k++)if((S.jd||0)<needJobs(k)){S.xpBank=(S.xpBank||0)+S.xp-(lvXp(k)-1);S.xp=lvXp(k)-1;if(Date.now()-lockMsg>6e4){lockMsg=Date.now();toast('Para chegar ao nível '+k+' faça '+needJobs(k)+' serviços para vizinhos (você fez '+(S.jd||0)+'). O XP fica guardado.')}break}
+  if(lvl()>=4&&l<4&&!S.prof)setTimeout(()=>toast('Nível 4: escolha sua profissão no Perfil (botão da estrela).'),2600);
+  if(lvl()>l){const a=areaOf(S);toast('Nível '+lvl()+'! Seu terreno cresceu para '+a.side+'×'+a.side+' e há itens novos na loja.');renderDock()}}
 
 /* ================= HUD ================= */
 const ICON={
+  limpar:`<svg viewBox="0 0 40 40"><path d="M8 34 L28 10" stroke="#8a5a34" stroke-width="4"/><path d="M24 6 l10 4 l-6 10z" fill="#3f9a2c"/><path d="M6 36 q4 -10 8 -2 q3 -9 7 0" stroke="#3f9a2c" stroke-width="3" fill="none"/></svg>`,
+  curar:`<svg viewBox="0 0 40 40"><rect x="6" y="12" width="28" height="22" rx="4" fill="#fff" stroke="#c8402f" stroke-width="2.5"/><path d="M15 12 v-4 h10 v4" stroke="#c8402f" stroke-width="2.5" fill="none"/><path d="M20 17 v12 M14 23 h12" stroke="#e0352b" stroke-width="5"/></svg>`,
   cancel:`<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="13" fill="#fff" opacity=".25"/><path d="M13 13 L27 27 M27 13 L13 27" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>`,
   seeds:`<svg viewBox="0 0 40 40"><path d="M10 12 h20 l-2 24 h-16z" fill="#c9a26b"/><path d="M10 12 h20 l-1 5 h-18z" fill="#b08850"/><path d="M14 8 q6 -4 12 0 l-1 4 h-10z" fill="#d9b47a"/><path d="M20 30 V21 M20 25 q-5 -4 -6 -1 q3 3 6 1 M20 23 q5 -5 7 -2 q-3 4 -7 2" stroke="#3f9a2c" stroke-width="2" fill="#3f9a2c"/></svg>`,
   mao:`<svg viewBox="0 0 40 40"><path d="M11 5 L31 22 L22 23 L27 34 L22 36 L17 25 L11 31Z" fill="#4fc3e8" stroke="#1f6f8e" stroke-width="2.5" stroke-linejoin="round"/></svg>`,
@@ -781,6 +889,10 @@ const ICON={
   move:`<svg viewBox="0 0 40 40"><path d="M20 4 l6 7 h-4 v7 h7 v-4 l7 6 l-7 6 v-4 h-7 v7 h4 l-6 7 l-6 -7 h4 v-7 h-7 v4 l-7 -6 l7 -6 v4 h7 v-7 h-4z" fill="#2f7ad1"/></svg>`,
   sell:`<svg viewBox="0 0 40 40"><circle cx="18" cy="22" r="11" fill="#f2b632" stroke="#b9831c" stroke-width="2"/><text x="18" y="27" text-anchor="middle" font-size="13" font-weight="800" fill="#8a5a14" font-family="Nunito">$</text><path d="M28 6 l7 7 l-7 7" stroke="#c8402f" stroke-width="3.5" fill="none"/></svg>`};
 function renderTop(){const A=areaOf(S);$('#land').textContent=A.side+'×'+A.side;$('#xpt').textContent=(S.xp-lvXp(lvl()))+'/'+(lvXp(lvl()+1)-lvXp(lvl()));$('#coins').textContent=S.coins;$('#coins2').textContent=S.coins;const l=lvl();$('#lvl').textContent=l;$('#lvl2').textContent=l;$('#xpb').style.width=Math.min(100,(S.xp-lvXp(l))/(lvXp(l+1)-lvXp(l))*100)+'%';
+  if(xpLocked())$('#xpt').textContent='faltam '+(needJobs(l+1)-(S.jd||0))+' serviços';
+  const en=energy(),em=enMax();$('#enb').style.width=Math.min(100,en/em*100)+'%';$('#ent').textContent=en+'/'+em;$('#fdn').textContent=S.food||0;$('#bEat').disabled=!(S.food>0)||en>=em;
+  $('#stN').textContent=stars()+'★';
+  const sn=sosN(),sb=$('#bSos');sb.hidden=!sn||$('#vFarm').hidden;$('#vFarm').classList.toggle('sosOn',!!sn);if(sn){const t='SOS: '+sn+(sn>1?' problemas':' problema')+' · pedir ajuda';if(sb.textContent!==t)sb.textContent=t}
   if(document.activeElement!==$('#fname'))$('#fname').value=S.name}
 function renderDock(){const sc=CROPS[seed],n=S.seeds[seed]||0;
   $('#tools').innerHTML=`<button data-m="seeds" aria-pressed="${!$('#seedPop').hidden}" aria-label="Sementes, escolhida: ${sc.n}" title="Sementes">${ICON.seeds}<i class="sdot" style="background:${sc.c}">${n>99?'99+':n}</i><small>Sementes</small></button>`+[['shop','Loja'],['move','Mover'],['cancel','Cancelar'],['sell','Vender']].map(([m,nm2])=>m==='cancel'?`<button data-m="cancel" ${mode==='tool'&&$('#shopPop').hidden&&$('#seedPop').hidden?'disabled':''} aria-label="Cancelar ação" title="Cancelar ação">${ICON.cancel}<small>Cancelar</small></button>`:`<button data-m="${m}" aria-pressed="${m==='shop'?mode==='place'||!$('#shopPop').hidden:mode===m}" aria-label="${nm2}" title="${nm2}">${ICON[m]}<small>${nm2}</small></button>`).join('');
@@ -789,17 +901,20 @@ function renderDock(){const sc=CROPS[seed],n=S.seeds[seed]||0;
   if(!$('#barnPop').hidden)renderBarn();if(!$('#seedPop').hidden)renderSeeds();
 }
 function renderSeeds(){const l=lvl();
-  $('#seedPop').innerHTML=`<div class="ph"><h3>Sementes</h3><button class="ghost x" id="sdX" aria-label="Fechar">✕</button></div><div class="sgrid">${Object.keys(CROPS).map(c=>{const k=CROPS[c],lock=k.lv>l,n=S.seeds[c]||0,sel=c===seed;return `<div class="si sd${sel?' on':''}"><img alt="" src="${uri([0,0,60,60],cropBody(c,3))}"><b>${k.n}</b><span class="num">${k.seed} moedas</span><small>Cresce em ${k.t>=60?k.t/60+' min':k.t+' s'} · você tem ${n}</small>${lock?`<em class="tag">Nível ${k.lv}</em>`:`<button data-buy="${c}" data-q="1" ${S.coins<k.seed?'disabled':''}>Comprar</button><button class="ghost" data-buy="${c}" data-q="10" ${S.coins<k.seed*10?'disabled':''}>+10 (${k.seed*10})</button>`}${sel&&!lock?'<em class="tag sel">Escolhida</em>':''}</div>`}).join('')}</div><p class="empty">Ao comprar, a semente fica escolhida. Depois é só tocar nos campos arados. Se acabar, o fazendeiro compra mais uma na hora de plantar.</p>`}
+  $('#seedPop').innerHTML=`<div class="ph"><h3>Sementes</h3><button class="ghost x" id="sdX" aria-label="Fechar">✕</button></div><div class="sgrid">${Object.keys(CROPS).map(c=>{const k=CROPS[c],lock=k.lv>l,n=S.seeds[c]||0,sel=c===seed;return `<div class="si sd${sel?' on':''}"><img alt="" src="${uri([0,0,60,60],cropBody(c,3))}"><b>${k.n}</b><span class="num">${k.rare?'Rara · vale '+k.sell:k.seed+' moedas'}</span><small>Cresce em ${k.t>=60?k.t/60+' min':k.t+' s'} · você tem ${n}</small>${k.rare?(n?`<button data-pick="${c}">Escolher</button>`:'<em class="tag">Ganhe trabalhando para vizinhos nível 4+</em>'):lock?`<em class="tag">Nível ${k.lv}</em>`:`<button data-buy="${c}" data-q="1" ${S.coins<k.seed?'disabled':''}>Comprar</button><button class="ghost" data-buy="${c}" data-q="10" ${S.coins<k.seed*10?'disabled':''}>+10 (${k.seed*10})</button>`}${sel&&!lock?'<em class="tag sel">Escolhida</em>':''}</div>`}).join('')}</div><p class="empty">Ao comprar, a semente fica escolhida. Depois é só tocar nos campos arados. Se acabar, o fazendeiro compra mais uma na hora de plantar.</p>`}
 function renderBarn(){const b=Object.keys(GOODS).filter(c=>S.barn[c]>0),sd=Object.keys(CROPS).filter(c=>S.seeds[c]>0),used=barnUsed(),cap=barnCap(),nd=upNeed(),max=(S.bl||1)>=BL_MAX;
   const can=!max&&['tabua','prego','tinta'].every(m=>(S.mat[m]||0)>=nd[m])&&S.coins>=nd.coins;
   $('#barnPop').innerHTML=`<div class="ph"><h3>Celeiro · nível ${S.bl||1}</h3></div><div class="cap"><div class="capb"><i style="width:${Math.min(100,used/cap*100)}%;background:${used>=cap?'#c8402f':used>cap*.8?'#f2a23a':'#3f9a2c'}"></i><span class="num">${used}/${cap} itens</span></div></div>`
   +(b.length?b.map(c=>`<div class="li"><span><i class="dot" style="background:${GOODS[c].c}"></i> ${GOODS[c].n}</span><span class="num">${S.barn[c]}</span></div>`).join(''):'<p class="empty">Vazio — colha algo!</p>')
-  +`<h3 style="margin-top:10px">Melhorar o celeiro</h3>`+(max?'<p class="empty">Nível máximo!</p>':`<div class="mats">${Object.keys(MAT).map(m=>{const h=S.mat[m]||0,ok=h>=nd[m];return `<div class="mat${ok?' ok':''}">${MAT[m].svg}<b>${MAT[m].n}</b><span class="num">${h}/${nd[m]}</span></div>`}).join('')}<div class="mat${S.coins>=nd.coins?' ok':''}"><i class="coin big"></i><b>Moedas</b><span class="num">${nd.coins}</span></div></div><button class="upb" id="bUp" ${can?'':'disabled'}>Melhorar para nível ${(S.bl||1)+1} (+60 espaço)</button><p class="empty">Ganhe tábuas, pregos e latas de tinta fazendo serviços nas fazendas dos vizinhos (50% de chance a cada serviço).</p>`)
+  +`<h3 style="margin-top:10px">Seus materiais</h3><div class="mats">${Object.keys(MAT).map(m=>`<div class="mat">${MAT[m].svg}<b>${MAT[m].n}</b><span class="num">${S.mat[m]||0}</span></div>`).join('')}</div><p class="empty">Materiais só vêm de serviços nas fazendas dos vizinhos: 1 por serviço, 2 se você fizer 5 canteiros ou mais.</p>`
+  +`<h3 style="margin-top:10px">Melhorar o celeiro</h3>`+(max?'<p class="empty">Nível máximo!</p>':`<div class="mats">${['tabua','prego','tinta'].map(m=>{const h=S.mat[m]||0,ok=h>=nd[m];return `<div class="mat${ok?' ok':''}">${MAT[m].svg}<b>${MAT[m].n}</b><span class="num">${h}/${nd[m]}</span></div>`}).join('')}<div class="mat${S.coins>=nd.coins?' ok':''}"><i class="coin big"></i><b>Moedas</b><span class="num">${nd.coins}</span></div></div><button class="upb" id="bUp" ${can?'':'disabled'}>Melhorar para nível ${(S.bl||1)+1} (+60 espaço)</button>`)
+  +`<h3 style="margin-top:10px">Oficina</h3>${Object.keys(TOOLS).map(k=>{const t=TOOLS[k],ok=matOk(t.need)&&S.coins>=t.coins;return `<div class="row"><span class="nm">${t.n}<small>${t.info} · ${matTxt(t.need)} · ${t.coins} moedas</small></span><span class="btns">${S.tl[k]?'<span class="tag">Você tem</span>':`<button data-craft="${k}" ${ok?'':'disabled'}>Fazer</button>`}</span></div>`}).join('')}`
   +`<h3 style="margin-top:10px">Sementes</h3>${sd.length?sd.map(c=>`<div class="li"><span><i class="dot" style="background:${CROPS[c].c}"></i> ${CROPS[c].n}</span><span class="num">${S.seeds[c]}</span></div>`).join(''):'<p class="empty">Nenhuma — compre em Sementes.</p>'}<button style="width:100%;margin-top:8px" id="pMkt">Vender no Mercado</button>`}
 const CAP=6;
-const MAT={tabua:{n:'Tábua',svg:'<svg viewBox="0 0 40 40"><rect x="5" y="14" width="30" height="12" rx="2" fill="#c99a62" stroke="#8a5a34" stroke-width="2" transform="rotate(-18 20 20)"/><path d="M10 22 l18 -6" stroke="#a87445" stroke-width="1.5" transform="rotate(-4 20 20)"/></svg>'},
-  prego:{n:'Prego',svg:'<svg viewBox="0 0 40 40"><rect x="10" y="8" width="16" height="5" rx="2" fill="#7d8790"/><path d="M18 13 v18 l-2 4 l-2 -4 v-18z" fill="#9aa4ad" transform="translate(2 0)"/></svg>'},
-  tinta:{n:'Lata de tinta',svg:'<svg viewBox="0 0 40 40"><path d="M9 12 h22 v20 a3 3 0 0 1 -3 3 h-16 a3 3 0 0 1 -3 -3z" fill="#c8402f"/><ellipse cx="20" cy="12" rx="11" ry="3.5" fill="#e05a48"/><path d="M9 12 q11 -14 22 0" stroke="#555" stroke-width="2" fill="none"/><rect x="12" y="19" width="16" height="8" rx="2" fill="#fff" opacity=".8"/></svg>'}};
+const MAT={tabua:{n:'Tábua',pl:'tábuas',svg:'<svg viewBox="0 0 40 40"><rect x="5" y="14" width="30" height="12" rx="2" fill="#c99a62" stroke="#8a5a34" stroke-width="2" transform="rotate(-18 20 20)"/><path d="M10 22 l18 -6" stroke="#a87445" stroke-width="1.5" transform="rotate(-4 20 20)"/></svg>'},
+  prego:{n:'Prego',pl:'pregos',svg:'<svg viewBox="0 0 40 40"><rect x="10" y="8" width="16" height="5" rx="2" fill="#7d8790"/><path d="M18 13 v18 l-2 4 l-2 -4 v-18z" fill="#9aa4ad" transform="translate(2 0)"/></svg>'},
+  tinta:{n:'Lata de tinta',pl:'latas de tinta',svg:'<svg viewBox="0 0 40 40"><path d="M9 12 h22 v20 a3 3 0 0 1 -3 3 h-16 a3 3 0 0 1 -3 -3z" fill="#c8402f"/><ellipse cx="20" cy="12" rx="11" ry="3.5" fill="#e05a48"/><path d="M9 12 q11 -14 22 0" stroke="#555" stroke-width="2" fill="none"/><rect x="12" y="19" width="16" height="8" rx="2" fill="#fff" opacity=".8"/></svg>'},
+  engrenagem:{n:'Engrenagem',pl:'engrenagens',svg:'<svg viewBox="0 0 40 40"><g fill="#8b949c" stroke="#5a6470" stroke-width="1.5"><path d="M18 4h4l1 5 4 2 4-3 3 3-3 4 2 4 5 1v4l-5 1-2 4 3 4-3 3-4-3-4 2-1 5h-4l-1-5-4-2-4 3-3-3 3-4-2-4-5-1v-4l5-1 2-4-3-4 3-3 4 3 4-2z"/></g><circle cx="20" cy="20" r="5" fill="#fffaf0" stroke="#5a6470" stroke-width="1.5"/></svg>'}};
 const BL_MAX=10,barnCap=()=>100+((S.bl||1)-1)*60,barnUsed=()=>Object.values(S.barn).reduce((a,b)=>a+(+b||0),0);
 const upNeed=()=>{const L=S.bl||1;return {tabua:L+1,prego:L+1,tinta:Math.ceil(L/2),coins:80*L}};
 function roomFor(n){if(barnUsed()+n>barnCap()){toast('Celeiro cheio ('+barnUsed()+'/'+barnCap()+'). Venda no Mercado ou melhore o celeiro.');return false}return true}
@@ -810,11 +925,12 @@ const homeInfo=k=>{const c=CAT[k];if(!c||!c.needs)return null;const nb=S.items.f
 const COLS=['#e0352b','#2f7ad1','#3f9a2c','#f07a1a','#8e4fb5','#d81b4a'];
 function renderNbar(){
   const now=Date.now(),others=ONL.filter(o=>o.id!==me&&o.on&&now-o.at<5*60e3);
-  let h='<span class="t">Vizinhos</span>';
+  let h='<span class="t">Vizinhos</span>';const vn=vilaN();
+  h+=`<button class="nc off vila" id="nVila"><b>Ajudar a vila</b>${S.vt?'volta em '+fmtS((S.vt-now)/1000):vn>=VILA_MAX?'já ajudou hoje':'sem vizinhos? '+vn+'/'+VILA_MAX+' hoje'}</button>`;
   if(!db||!me)h+='<div class="nc off">Online indisponível<br>(modo offline)</div>';
   else if(!isOn)h+=`<button class="nc off" id="nOn" ${canW?'':'disabled'}><b>Ir à praça</b>ver vizinhos e contratar</button>`;
   else if(!others.length)h+='<div class="nc off">Ninguém online agora. Convide amigos!</div>';
-  else h+=others.slice(0,12).map((o,k)=>{const n=nm(o.id)||o.farm;return `<button class="nc" data-nb="${esc(o.id)}" data-p="${+o.price||3}"><i style="background:${COLS[k%COLS.length]}">${esc((n||'?').trim().charAt(0).toUpperCase())}</i><span>${esc(o.farm)}</span><span>${o.offering?(+o.price||0)+'/canteiro':'ocupado'}</span></button>`}).join('');
+  else h+=others.slice(0,12).map((o,k)=>{const n=nm(o.id)||o.farm,rs=Math.max(1,Math.min(5,+o.rep||1));return `<button class="nc${+o.sos>0?' sosn':''}" data-nb="${esc(o.id)}" data-p="${+o.price||3}"><i style="background:${COLS[k%COLS.length]}">${esc((n||'?').trim().charAt(0).toUpperCase())}</i><span>${esc(o.farm)}</span><span class="st">${'★'.repeat(rs)}${PROF[o.prof]?' '+PROF[o.prof].n:''}</span><span>${+o.sos>0?'SOS! precisa de ajuda':o.offering?(+o.price||0)+'/canteiro':'ocupado'}</span></button>`}).join('');
   $('#nbar').innerHTML=h;
 }
 
@@ -825,19 +941,20 @@ const ST={aberto:'Aberto',andamento:'Em andamento',feito:'Entregue',aplicado:'Co
 let PANEL=null;
 function openPanel(k){PANEL=k;const p=$('#mPanel');p.hidden=false;
   const title={sell:'Barraca de vendas',shop:'Loja de sementes',board:'Quadro de serviços'}[k];
-  p.innerHTML=`<div class="ph"><h2>${title}</h2><button class="ghost x" id="pX" aria-label="Fechar">✕</button></div><div id="pDyn"></div>`+(k==='board'&&db&&me&&canW?`<h3>Publicar pedido de ajuda</h3><div class="form"><label>Serviço<select id="jAct"><option value="arar">Arar</option><option value="plantar">Plantar</option><option value="regar">Regar</option><option value="colher">Colher</option></select></label><label>Semente (se plantar)<select id="jCrop">${Object.keys(CROPS).map(c=>`<option value="${c}" ${CROPS[c].lv>lvl()?'disabled':''}>${CROPS[c].n} (${CROPS[c].seed})</option>`).join('')}</select></label><label>Canteiros<input id="jQty" type="number" min="1" max="16" value="3"></label><label>Paga por canteiro<input id="jPay" type="number" min="1" max="50" value="3"></label><button id="jPost">Publicar</button></div><p class="empty">Qualquer vizinho pode aceitar. As moedas ficam reservadas até a entrega.</p>`:'');
+  p.innerHTML=`<div class="ph"><h2>${title}</h2><button class="ghost x" id="pX" aria-label="Fechar">✕</button></div><div id="pDyn"></div>`+(k==='board'&&db&&me&&canW?`<h3>Publicar pedido de ajuda</h3><div class="form"><label>Serviço<select id="jAct"><option value="arar">Arar</option><option value="plantar">Plantar</option><option value="regar">Regar</option><option value="colher">Colher</option><option value="limpar">Limpar pragas</option><option value="curar">Curar animais (tratador)</option></select></label><label>Semente (se plantar)<select id="jCrop">${BUY.map(c=>`<option value="${c}" ${CROPS[c].lv>lvl()?'disabled':''}>${CROPS[c].n} (${CROPS[c].seed})</option>`).join('')}</select></label><label>Canteiros<input id="jQty" type="number" min="1" max="16" value="3"></label><label>Paga por canteiro<input id="jPay" type="number" min="1" max="50" value="3"></label><button id="jPost">Publicar</button></div><p class="empty">Qualquer vizinho pode aceitar (curar só tratadores). As moedas ficam reservadas até a entrega. Quem trabalha ganha materiais, reputação e marmitas; donos de nível 4+ ainda pagam com sementes raras.</p>`:'');
   renderPanel()}
 function closePanel(){PANEL=null;$('#mPanel').hidden=true}
-const jobRow=(j,btn)=>`<div class="row"><span class="nm">${ACT[j.action]} ${j.qty} canteiro${j.qty>1?'s':''}<small>${esc(j.farm)}${nm(j.owner)?' · '+esc(nm(j.owner)):''}</small></span><span class="btns"><span class="tag num">${j.pay} moedas</span>${btn}</span></div>`;
+const jobRow=(j,btn)=>`<div class="row"><span class="nm">${ACT[j.action]||esc(j.action)} ${j.qty} ${j.action==='curar'?'animal':'canteiro'}${j.qty>1?(j.action==='curar'?'is':'s'):''}<small>${(+j.olv||0)>=4?'Paga sementes raras · ':''}${esc(j.farm)}${nm(j.owner)?' · '+esc(nm(j.owner)):''}</small></span><span class="btns"><span class="tag num">${j.pay} moedas</span>${btn}</span></div>`;
 function renderPanel(){if(!PANEL)return;const d=$('#pDyn');if(!d)return;const l=lvl();let h='';
   if(PANEL==='sell'){const b=Object.keys(GOODS).filter(c=>S.barn[c]>0);
-    h=b.length?b.map(c=>{const pr=mkPrice(c),df=pr-GOODS[c].sell;return `<div class="row"><span class="nm"><i class="dot" style="background:${GOODS[c].c}"></i>${GOODS[c].n}<small class="num">× ${S.barn[c]} · ${pr} cada <span class="${df>=0?'up':'down'}">${df>=0?'▲ alta':'▼ baixa'}</span></small></span><span class="btns"><button data-sell="${c}" data-q="1">Vender 1</button><button data-sell="${c}" data-q="all">Tudo (${pr*S.barn[c]})</button></span></div>`}).join('')+'<p class="empty">Os preços mudam a cada hora.</p>':'<p class="empty">Seu celeiro está vazio. Colha na fazenda e volte aqui.</p>'}
-  else if(PANEL==='shop'){h=Object.keys(CROPS).map(c=>{const k=CROPS[c],lock=k.lv>l;return `<div class="row"><span class="nm"><i class="dot" style="background:${k.c}"></i>${k.n}<small class="num">${k.seed} moedas · cresce em ${k.t>=60?k.t/60+' min':k.t+' s'} · você tem ${S.seeds[c]||0}</small></span><span class="btns">${lock?`<span class="tag">Nível ${k.lv}</span>`:`<button data-buy="${c}" data-q="1" ${S.coins<k.seed?'disabled':''}>+1</button><button data-buy="${c}" data-q="5" ${S.coins<k.seed*5?'disabled':''}>+5</button>`}</span></div>`}).join('')}
+    h='<div class="sl">'+ordHtml()+'</div>'+(b.length?b.map(c=>{const pr=mkPrice(c),df=pr-GOODS[c].sell;return `<div class="row"><span class="nm"><i class="dot" style="background:${GOODS[c].c}"></i>${GOODS[c].n}<small class="num">× ${S.barn[c]} · ${pr} cada <span class="${df>=0?'up':'down'}">${df>=0?'▲ alta':'▼ baixa'}</span></small></span><span class="btns"><button data-sell="${c}" data-q="1">Vender 1</button><button data-sell="${c}" data-q="all">Tudo (${pr*S.barn[c]})</button></span></div>`}).join('')+'<p class="empty">Os preços mudam a cada hora.</p>':'<p class="empty">Seu celeiro está vazio. Colha na fazenda e volte aqui.</p>')}
+  else if(PANEL==='shop'){h=BUY.map(c=>{const k=CROPS[c],lock=k.lv>l;return `<div class="row"><span class="nm"><i class="dot" style="background:${k.c}"></i>${k.n}<small class="num">${k.seed} moedas · cresce em ${k.t>=60?k.t/60+' min':k.t+' s'} · você tem ${S.seeds[c]||0}</small></span><span class="btns">${lock?`<span class="tag">Nível ${k.lv}</span>`:`<button data-buy="${c}" data-q="1" ${S.coins<k.seed?'disabled':''}>+1</button><button data-buy="${c}" data-q="5" ${S.coins<k.seed*5?'disabled':''}>+5</button>`}</span></div>`}).join('')}
   else{
     if(!db||!me)h='<p class="empty">O quadro de serviços precisa da conexão online. No modo offline você ainda pode vender e comprar.</p>';
     else{const open=JOBS.filter(j=>j.status==='aberto'&&!j.worker&&j.owner!==me),doing=JOBS.filter(j=>j.worker===me&&j.status==='andamento'),mine=JOBS.filter(j=>j.owner===me);
+      const sp=a=>PROF[S.prof]&&PROF[S.prof].a.includes(a)?'<span class="tag" style="background:#ffe7a8">Sua especialidade +50%</span>':'';
       h=(doing.length?'<h3>Trabalhando agora</h3>'+doing.map(j=>jobRow(j,`<button data-go="${esc(j.id)}">Ir trabalhar</button>`)).join(''):'')+
-        '<h3>Serviços abertos</h3>'+(open.length?open.map(j=>jobRow(j,canW?`<button data-acc="${esc(j.id)}">Aceitar</button>`:'')).join(''):'<p class="empty">Nenhum serviço aberto agora. Peça trabalho no chat!</p>')+
+        '<h3>Serviços abertos</h3>'+(open.length?open.map(j=>jobRow(j,sp(j.action)+(!canW?'':j.action==='curar'&&S.prof!=='tratador'?'<span class="tag">Só tratador</span>':`<button data-acc="${esc(j.id)}">Aceitar</button>`))).join(''):'<p class="empty">Nenhum serviço aberto agora. Peça trabalho no chat!</p>')+
         '<h3>Meus pedidos</h3>'+(mine.length?mine.map(j=>`<div class="row"><span class="nm">${ACT[j.action]} ${j.qty}<small>${ST[j.status]||esc(j.status)}${j.worker?' · '+esc(who(j.worker,'vizinho')):' · qualquer um'} · ${(j.done||[]).length}/${j.qty} feitos</small></span><span class="btns"><span class="tag num">${j.pay} moedas</span>${j.status==='aberto'?`<button class="ghost" data-cancel="${esc(j.id)}">Cancelar</button>`:''}</span></div>`).join(''):'<p class="empty">Você ainda não contratou ninguém.</p>')}}
   d.innerHTML=h}
 
@@ -845,18 +962,18 @@ function renderPanel(){if(!PANEL)return;const d=$('#pDyn');if(!d)return;const l=
 let pW=false,pA=false,stealth=false;
 const MY={tx:420+Math.round(Math.random()*280),ty:330+Math.round(Math.random()*200)};
 async function presence(){if(!db||!me||!canW)return;if(pW){pA=true;return}pW=true;
-  try{await db.doc('online/'+me).set({farm:String(S.name).slice(0,28),on:isOn,offering:offer,price,at:Date.now(),x:Math.round(MY.tx),y:Math.round(MY.ty),place:$('#vMkt').hidden?'fazenda':'praca'})}catch(e){}
+  try{await db.doc('online/'+me).set({farm:String(S.name).slice(0,28),on:isOn,offering:offer,price,at:Date.now(),x:Math.round(MY.tx),y:Math.round(MY.ty),place:$('#vMkt').hidden?'fazenda':'praca',rep:stars(),prof:S.prof||'',sos:sosN(),lv:lvl()})}catch(e){}
   pW=false;if(pA){pA=false;presence()}}
 async function setOnline(v){isOn=v;clearInterval(hb);if(isOn)hb=setInterval(presence,120e3);await presence();renderAll()}
 async function post(action,qty,per,worker,crop){
-  qty=Math.max(1,Math.min(16,qty|0));per=Math.max(1,Math.min(50,per|0));const pay=qty*per;crop=CROPS[crop]?crop:'trigo';
+  if(!ACT[action]||action==='mao'||action==='cuidar')return;qty=Math.max(1,Math.min(16,qty|0));per=Math.max(1,Math.min(50,per|0));const pay=qty*per;crop=CROPS[crop]&&!CROPS[crop].rare?crop:'trigo';
   if(action==='plantar'&&CROPS[crop].lv>lvl()){toast(CROPS[crop].n+' libera no nível '+CROPS[crop].lv+'.');return}
   const seedCost=action==='plantar'?CROPS[crop].seed*qty:0;
   if(pay+seedCost>S.coins){toast('Moedas insuficientes ('+(pay+seedCost)+').');return}
   S.coins-=pay+seedCost;save();renderAll();
-  try{await db.collection('jobs').add(Object.assign({owner:me,farm:String(S.name).slice(0,28),action,qty,pay,worker:worker||'',status:'aberto',done:[],payOut:0,paid:false,at:Date.now()},action==='plantar'?{crop,seedCost}:{}));
+  try{await db.collection('jobs').add(Object.assign({owner:me,farm:String(S.name).slice(0,28),action,qty,pay,worker:worker||'',status:'aberto',done:[],payOut:0,paid:false,at:Date.now(),olv:lvl()},action==='plantar'?{crop,seedCost}:{}));
     toast(worker?'Convite enviado! Moedas reservadas: '+pay:'Pedido no quadro! Moedas reservadas: '+pay);
-    if(!worker)say('Preciso de ajuda pra '+ACT[action].toLowerCase()+' '+qty+' canteiro'+(qty>1?'s':'')+', pago '+pay+' moedas!')}
+    if(!worker)say((action==='limpar'?'SOS! Pragas na minha fazenda, ':action==='curar'?'Procuro tratador para curar animais, ':'Preciso de ajuda pra '+ACT[action].toLowerCase()+' '+qty+' canteiro'+(qty>1?'s':'')+', ')+'pago '+pay+' moedas!')}
   catch(e){S.coins+=pay+seedCost;save();renderAll();toast('Não foi possível publicar.')}
 }
 async function processJobs(){
@@ -865,17 +982,21 @@ async function processJobs(){
     const ref=db.doc('jobs/'+j.id);
     if(j.owner===me&&j.status==='recusado'&&!S.applied.includes(j.id)){S.coins+=j.pay+(j.seedCost||0);S.applied=[...S.applied,j.id].slice(-60);save();toast(who(j.worker,'O vizinho')+' recusou. Moedas devolvidas.');await ref.delete().catch(()=>{})}
     if(j.owner===me&&j.status==='feito'&&!S.applied.includes(j.id)){
-      let n=0;for(const key of (j.done||[])){const [x,y]=String(key).split(',').map(Number);if(!Number.isFinite(x)||!Number.isFinite(y)||F.q.some(q=>!q.it&&q.x===x&&q.y===y))continue;const o=MV.occ.get(tkey(x,y)),p=o&&o.t==='p'?o.o:null;
+      let n=0;for(const key of (j.done||[])){if(j.action==='curar'){const it=S.items.find(i=>i.id===String(key));if(it&&it.sick){delete it.sick;delete it.vet;n++}continue}const [x,y]=String(key).split(',').map(Number);if(!Number.isFinite(x)||!Number.isFinite(y)||F.q.some(q=>!q.it&&q.x===x&&q.y===y))continue;const o=MV.occ.get(tkey(x,y)),p=o&&o.t==='p'?o.o:null;
                 if(!p||!elig(p,j.action))continue;n++;
-        if(j.action==='arar'){p.s='arado'}else if(j.action==='plantar'){p.s='plantado';p.c=CROPS[j.crop]?j.crop:'trigo';p.w=Date.now();delete p.lw}else if(j.action==='regar'){p.lw=Date.now()}else{S.barn[p.c]=(S.barn[p.c]||0)+2;p.s='grama';delete p.c;delete p.w;delete p.wt;delete p.lw}}
+        if(j.action==='limpar'){delete p.pest}else if(j.action==='arar'){p.s='arado'}else if(j.action==='plantar'){p.s='plantado';p.c=CROPS[j.crop]?j.crop:'trigo';p.w=Date.now();delete p.lw}else if(j.action==='regar'){p.lw=Date.now()}else{S.barn[p.c]=(S.barn[p.c]||0)+2;p.s='grama';delete p.c;delete p.w;delete p.wt;delete p.lw}}
       S.coins+=Math.max(0,j.pay-(j.payOut||0))+(j.seedCost&&CROPS[j.crop]?CROPS[j.crop].seed*Math.max(0,j.qty-n):0);S.applied=[...S.applied,j.id].slice(-60);save();
-      toast(who(j.worker,'Um vizinho')+' fez '+n+' canteiro(s) na sua fazenda!');
+      toast(who(j.worker,'Um vizinho')+(j.action==='curar'?' curou '+n+' animal(is)!':j.action==='limpar'?' limpou '+n+' campo(s) das pragas!':' fez '+n+' canteiro(s) na sua fazenda!'));if(isOn)presence();
       await ref.update({status:'aplicado'}).catch(()=>{});
     }
     if(j.worker===me&&(j.status==='feito'||j.status==='aplicado')&&!j.paid&&!S.paid.includes(j.id)){
-      S.coins+=j.payOut||0;gainXp((j.done||[]).length*2);track('trabalho');S.paid=[...S.paid,j.id].slice(-60);
-      let prize='';if((j.done||[]).length&&roll('mat'+j.id+me)<.5){const ks=Object.keys(MAT),mk=ks[Math.floor(roll('mk'+j.id)*ks.length)],q=(j.done||[]).length>=5?2:1;S.mat[mk]=(S.mat[mk]||0)+q;prize=' e ganhou '+q+' '+MAT[mk].n.toLowerCase()+(q>1?'s':'')+' para o celeiro!'}
-      save();toast('Você recebeu '+(j.payOut||0)+' moedas pelo serviço'+(prize||'!'));
+      const dn=(j.done||[]).length,pf=PROF[S.prof],sp=!!(pf&&pf.a.includes(j.action)&&dn),bonus=sp?Math.ceil((j.payOut||0)*.5):0,got=[];
+      S.coins+=(j.payOut||0)+bonus;gainXp(dn*2*(sp?2:1));S.paid=[...S.paid,j.id].slice(-60);
+      if(dn){S.jd=(S.jd||0)+1;track('trabalho');track('fora','',dn);if(j.action==='limpar')track('limpar','',dn);const day=dayKey();if(!S.hd||S.hd.d!==day)S.hd={d:day,ids:[]};if(!S.hd.ids.includes(j.owner)){S.hd.ids.push(j.owner);track('vizinhos')}
+        const rp=(1+Math.floor(dn/2)+(dn>=j.qty?1:0))*(sp?2:1);addRep(rp);got.push('+'+rp+' reputação');S.food=(S.food||0)+1;got.push('+1 marmita');got.push('+'+giveMat(dn>=5?2:1,'mat'+j.id+me));
+        const ol=+j.olv||0,rs=j.action==='limpar'?'girassol':ol>=6&&roll('ra'+j.id+me)<.4?'abobora':ol>=4&&roll('rg'+j.id+me)<.6?'girassol':'';if(rs){const q=j.action==='limpar'?1:2;S.seeds[rs]=(S.seeds[rs]||0)+q;got.push('+'+q+' semente'+(q>1?'s':'')+' de '+CROPS[rs].n.toLowerCase())}
+        releaseXp()}
+      save();toast('Você recebeu '+((j.payOut||0)+bonus)+' moedas'+(bonus?' (bônus de '+pf.n.toLowerCase()+')':'')+(got.length?' · '+got.join(' · '):''));
       await ref.update({paid:true}).catch(()=>{});
     }
     if(j.owner===me&&j.status==='aplicado'&&j.paid)await ref.delete().catch(()=>{});
@@ -973,7 +1094,7 @@ const hpos=id=>{const h=hsh(id);return {x:440+h%260,y:330+(h>>9)%200}};
 const AV=new Map();let rafOn=false,fr=0;
 function plazaList(){const L=[];if($('#vMkt').hidden)return L;const now=Date.now();
   L.push({id:'_me',me:true,farm:S.name});
-  if(db&&me)ONL.filter(o=>o.id!==me&&o.on&&o.place==='praca'&&now-(o.at||0)<5*60e3).forEach(o=>{const p=hpos(o.id);L.push({id:o.id,x:Number.isFinite(+o.x)&&o.x?+o.x:p.x,y:Number.isFinite(+o.y)&&o.y?+o.y:p.y,farm:o.farm,offering:o.offering,price:o.price})});
+  if(db&&me)ONL.filter(o=>o.id!==me&&o.on&&o.place==='praca'&&now-(o.at||0)<5*60e3).forEach(o=>{const p=hpos(o.id);L.push({id:o.id,x:Number.isFinite(+o.x)&&o.x?+o.x:p.x,y:Number.isFinite(+o.y)&&o.y?+o.y:p.y,farm:o.farm,offering:o.offering,price:o.price,rep:o.rep,sos:o.sos})});
   return L}
 function syncAvatars(){const L=plazaList(),g=$('#avs'),ids=new Set(L.map(a=>a.id));
   for(const [id,a] of AV)if(!ids.has(id)){a.el.remove();AV.delete(id)}
@@ -984,7 +1105,7 @@ function syncAvatars(){const L=plazaList(),g=$('#avs'),ids=new Set(L.map(a=>a.id
     a.tx=x;a.ty=y;a.o=o;
     const n=o.me?'Você':who(o.id,o.farm),t=a.el.querySelector('.nmT');if(t.textContent!==n)t.textContent=n;
     a.el.setAttribute('aria-label',o.me?'Você':n+(o.offering?', aceita trabalho':''));
-    const tg=o.offering?`<rect x="-44" y="26" width="88" height="17" rx="8" fill="#2e8b2e"/><text class="tgT" y="39">Contrate · ${+o.price||0}</text>`:'';
+    const rs=Math.max(1,Math.min(5,+o.rep||1)),tg=+o.sos>0?`<rect x="-44" y="26" width="88" height="17" rx="8" fill="#c8402f"/><text class="tgT" y="39">SOS · ajude!</text>`:o.offering?`<rect x="-50" y="26" width="100" height="17" rx="8" fill="#2e8b2e"/><text class="tgT" y="39">Contrate · ${+o.price||0} · ${rs}★</text>`:'';
     if(a.tgk!==tg){a.tgk=tg;a.el.querySelector('.tg').innerHTML=tg}}
   updBubbles();if(!rafOn&&!$('#vMkt').hidden)loop()}
 function wrapT(t){const w=String(t).split(/\s+/),L=[];let c='';for(const x of w){if((c+' '+x).trim().length>20){if(c)L.push(c);c=x}else c=(c+' '+x).trim()}if(c)L.push(c);if(L.length>3){L.length=3;L[2]=L[2].slice(0,17)+'…'}return L}
@@ -1002,26 +1123,26 @@ function loop(){if($('#vMkt').hidden){rafOn=false;return}rafOn=true;
   if(++fr%15===0)[...AV.values()].sort((p,q)=>p.y-q.y).forEach(a=>$('#avs').appendChild(a.el));
   requestAnimationFrame(loop)}
 function avatarCard(id){const o=ONL.find(x=>x.id===id);if(!o)return;$('#ov').hidden=false;
-  $('#modal').innerHTML=`<div class="ac"><svg viewBox="-40 -90 80 100" width="80" height="100"><g transform="scale(1.15)">${avatarSVG(id)}</g></svg><div><h2 id="acN"></h2><p class="empty" id="acF"></p><p>${o.offering?`Aceita trabalho por <b>${+o.price||0} moedas</b> por canteiro.`:'Não está aceitando trabalho agora, mas você pode mandar um convite.'}</p></div></div><div class="btns">${canW?`<button id="acHire" data-w="${esc(id)}" data-p="${+o.price||3}">Convidar para trabalhar</button>`:''}<button class="ghost" id="wClose">Fechar</button></div>`;
+  $('#modal').innerHTML=`<div class="ac"><svg viewBox="-40 -90 80 100" width="80" height="100"><g transform="scale(1.15)">${avatarSVG(id)}</g></svg><div><h2 id="acN"></h2><p class="empty" id="acF"></p><p class="stars">${starTxt(Math.max(1,Math.min(5,+o.rep||1)))}${PROF[o.prof]?' · '+PROF[o.prof].n:''}</p><p>${+o.sos>0?'<b>Pediu ajuda (SOS)!</b> Veja o quadro de serviços. ':''}${o.offering?`Aceita trabalho por <b>${+o.price||0} moedas</b> por canteiro.`:'Não está aceitando trabalho agora, mas você pode mandar um convite.'}</p></div></div><div class="btns">${canW?`<button id="acHire" data-w="${esc(id)}" data-p="${+o.price||3}">Convidar para trabalhar</button>`:''}<button class="ghost" id="wClose">Fechar</button></div>`;
   $('#acN').textContent=who(id,o.farm);$('#acF').textContent=o.farm||''}
 
 /* ---------- convite: alguém quer te contratar ---------- */
 const DISM=new Set();
-const VERB={arar:'arar',regar:'regar',colher:'colher',plantar:'plantar'};
+const VERB={arar:'arar',regar:'regar',colher:'colher',plantar:'plantar',limpar:'limpar pragas',curar:'curar animais'};
 function renderInvite(){const el=$('#invite'),j=db&&me?JOBS.find(j=>j.worker===me&&j.status==='aberto'&&j.owner!==me&&!DISM.has(j.id)):null;
   if(!j){el.hidden=true;el.dataset.id='';return}
   if(el.dataset.id===j.id&&!el.hidden)return;el.dataset.id=j.id;el.hidden=false;
-  el.innerHTML=`<h3>Quer ajudar a ${VERB[j.action]}?</h3><div class="ib"><div class="ii">${ICON[j.action]}</div><p>Você quer ajudar <b id="ivN"></b> a ${VERB[j.action]} <b>${j.qty} canteiro${j.qty>1?'s':''}</b> na fazenda dele(a)? Pagamento: <b>${j.pay} moedas</b>.</p></div><div class="btns"><button class="red" id="ivNo">Recusar</button><button id="ivOk">Aceitar</button></div>`;
+  el.innerHTML=`<h3>Quer ajudar a ${VERB[j.action]}?</h3><div class="ib"><div class="ii">${ICON[j.action]}</div><p>Você quer ajudar <b id="ivN"></b> a ${VERB[j.action]} <b>${j.qty} ${j.action==='curar'?(j.qty>1?'animais':'animal'):j.qty>1?'canteiros':'canteiro'}</b> na fazenda dele(a)? Pagamento: <b>${j.pay} moedas</b>.</p></div><div class="btns"><button class="red" id="ivNo">Recusar</button><button id="ivOk">Aceitar</button></div>`;
   $('#ivN').textContent=who(j.owner,j.farm)}
 
 /* ---------- trabalhar na fazenda de outro ---------- */
 let WV=null;
 function openWork(id){const j=JOBS.find(x=>x.id===id);if(!j)return;work=id;workFarm=null;$('#ov').hidden=false;
   $('#modal').innerHTML=`<h2 id="wT"></h2><p class="num" id="wS"></p><canvas class="wcv" id="wcv" aria-label="Fazenda do vizinho"></canvas><div class="btns"><button id="wDeliver">Entregar</button><button class="ghost" id="wClose">Fechar</button></div>`;
-  WV=makeView($('#wcv'),{onTap:w=>{if(!workFarm)return;const [fi,fj]=fromIso(w.x,w.y);workClick(Math.floor(fi)+','+Math.floor(fj))}});
+  WV=makeView($('#wcv'),{onTap:w=>{if(!workFarm)return;const [fi,fj]=fromIso(w.x,w.y),jj=JOBS.find(x=>x.id===work);if(jj&&jj.action==='curar'){const h=hitAt(WV,workFarm,w);if(h&&h.t==='i')workClick(h.o.id,h.o);else toast('Toque num animal doente.');return}workClick(Math.floor(fi)+','+Math.floor(fj))}});
   WV.forest=false;
-  WV.helpers=now=>{const jj=JOBS.find(x=>x.id===work);if(!jj||!workFarm)return [];const d=jj.done||[],last=d[d.length-1];let pos;if(last){const [x,y]=last.split(',').map(Number);pos=isoP(x,y+1)}else{const p=(workFarm.plots||[])[0];pos=p?isoP(p.x,p.y+1):isoP(30,30)}return [{id:me||'eu',name:'Você',x:pos[0]-2,y:pos[1],b:-Math.abs(Math.sin(now/200))*2,act:ACTING[jj.action]}]};
-  WV.hl=(o,t)=>{const jj=JOBS.find(x=>x.id===work);if(!jj||t!=='p')return null;const d=jj.done||[];return d.includes(o.x+','+o.y)?'sel':elig(o,jj.action)?'ok':null};
+  WV.helpers=now=>{const jj=JOBS.find(x=>x.id===work);if(!jj||!workFarm)return [];const d=jj.done||[],last=d[d.length-1];let pos;const li=last&&(workFarm.items||[]).find(i=>i.id===last);if(li)pos=isoP(li.x,li.y+2);else if(last){const [x,y]=last.split(',').map(Number);pos=isoP(x,y+1)}else{const p=(workFarm.plots||[])[0];pos=p?isoP(p.x,p.y+1):isoP(30,30)}return [{id:me||'eu',name:'Você',x:pos[0]-2,y:pos[1],b:-Math.abs(Math.sin(now/200))*2,act:ACTING[jj.action]}]};
+  WV.hl=(o,t)=>{const jj=JOBS.find(x=>x.id===work);if(!jj)return null;const d=jj.done||[];if(t==='i')return jj.action==='curar'&&o.sick&&!d.includes(o.id)?'ok':null;return d.includes(o.x+','+o.y)?'sel':elig(o,jj.action)?'ok':null};
   WV.overlay=(ctx,vis)=>{const jj=JOBS.find(x=>x.id===work);if(!jj||!workFarm)return;const d=jj.done||[];
     if(false){const A=areaOf(workFarm);for(let x=A.x0;x<A.x1;x++)for(let y=A.y0;y<A.y1;y++){const [sx,sy]=isoP(x,y);if(!vis(sx,sy)||WV.occ.get(tkey(x,y)))continue;const sel=d.includes(x+','+y);poly(ctx,[isoP(x,y),isoP(x+1,y),isoP(x+1,y+1),isoP(x,y+1)],sel?'rgba(176,117,64,.8)':'rgba(255,255,255,.1)',sel?'#f2b632':'rgba(255,255,255,.7)',sel?2.5:1.2,sel?[]:[4,4])}}};
   if(unFarm)unFarm();unFarm=db.doc('farms/'+j.owner).onSnapshot(s=>{const first=!workFarm;workFarm=migrate(s.exists?s.data():null);rebuildOcc(WV,workFarm);if(first){centerOn(WV,{plots:workFarm.plots});WV.cam.z=.9}renderWork();dirty=true},()=>{});renderWork()}
@@ -1031,18 +1152,18 @@ function renderWork(){
   if(!j||j.worker!==me){WV=null;m.innerHTML='<h2>Serviço encerrado</h2><p>Esse serviço não está mais com você.</p><button id="wClose">Fechar</button>';return}
   if(!$('#wT'))return;const done=j.done||[];
   $('#wT').textContent=ACT[j.action]+' na '+j.farm;
-  $('#wS').textContent=workFarm?done.length+' de '+j.qty+' canteiros · paga '+j.pay+' moedas. Toque nos lugares marcados.':'Carregando fazenda…';
+  $('#wS').textContent=workFarm?done.length+' de '+j.qty+(j.action==='curar'?' animais':' canteiros')+' · paga '+j.pay+' moedas. Toque nos lugares marcados.'+(PROF[S.prof]&&PROF[S.prof].a.includes(j.action)?' Sua especialidade: +50%!':''):'Carregando fazenda…';
   $('#wDeliver').disabled=!done.length;$('#wDeliver').textContent=done.length<j.qty?'Entregar parcial':'Entregar';dirty=true}
-async function workClick(id){const j=JOBS.find(x=>x.id===work);if(!j||!workFarm||busy)return;const done=j.done||[],[x,y]=id.split(',').map(Number),o=WV.occ.get(id),p=o&&o.t==='p'?o.o:null;
-  const ok=p&&elig(p,j.action);
+async function workClick(id,item){const j=JOBS.find(x=>x.id===work);if(!j||!workFarm||busy)return;const done=j.done||[],o=WV.occ.get(id),p=o&&o.t==='p'?o.o:null;
+  const ok=j.action==='curar'?!!(item&&item.sick&&!item.vet):p&&elig(p,j.action);
   if(done.includes(id)||!ok){toast('Esse lugar não precisa disso.');return}
   const nd=[...done,id];busy=true;
   try{await db.doc('jobs/'+j.id).update(nd.length>=j.qty?{done:nd,status:'feito',payOut:j.pay}:{done:nd})}catch(e){toast('Falhou, tente de novo.')}busy=false;
   if(nd.length>=j.qty){toast('Serviço completo!');closeWork()}}
 async function deliver(){const j=JOBS.find(x=>x.id===work);if(!j)return;const d=(j.done||[]).length;
   try{await db.doc('jobs/'+j.id).update({status:'feito',payOut:Math.round(j.pay*d/j.qty)})}catch(e){}closeWork()}
-function hireDialog(wid,p){$('#ov').hidden=false;$('#modal').innerHTML=`<h2>Convidar para trabalhar</h2><p class="empty" id="hN"></p><div class="form"><label>Serviço<select id="hAct"><option value="arar">Arar</option><option value="plantar">Plantar</option><option value="regar">Regar</option><option value="colher">Colher</option></select></label><label>Semente (se plantar)<select id="hCrop">${Object.keys(CROPS).map(c=>`<option value="${c}" ${CROPS[c].lv>lvl()?'disabled':''}>${CROPS[c].n} (${CROPS[c].seed})</option>`).join('')}</select></label><label>Canteiros<input id="hQty" type="number" min="1" max="16" value="3"></label><label>Por canteiro<input id="hPay" type="number" min="1" max="50" value="${+p||3}"></label></div><p class="empty">A pessoa recebe um convite na tela e pode aceitar ou recusar. As moedas ficam reservadas (se for plantar, as sementes também); o que não for feito volta para você.</p><div class="btns"><button id="hOk" data-w="${esc(wid)}">Enviar convite</button><button class="ghost" id="wClose">Cancelar</button></div>`;
-  const o=ONL.find(x=>x.id===wid);$('#hN').textContent=who(wid,o&&o.farm)+(o&&o.farm?' · '+o.farm:'')}
+function hireDialog(wid,p){const o=ONL.find(x=>x.id===wid);$('#ov').hidden=false;$('#modal').innerHTML=`<h2>Convidar para trabalhar</h2><p class="empty" id="hN"></p><div class="form"><label>Serviço<select id="hAct"><option value="arar">Arar</option><option value="plantar">Plantar</option><option value="regar">Regar</option><option value="colher">Colher</option>${o&&o.prof==='tratador'?'<option value="curar">Curar animais</option>':''}<option value="limpar">Limpar pragas</option></select></label><label>Semente (se plantar)<select id="hCrop">${BUY.map(c=>`<option value="${c}" ${CROPS[c].lv>lvl()?'disabled':''}>${CROPS[c].n} (${CROPS[c].seed})</option>`).join('')}</select></label><label>Canteiros<input id="hQty" type="number" min="1" max="16" value="3"></label><label>Por canteiro<input id="hPay" type="number" min="1" max="50" value="${+p||3}"></label></div><p class="empty">A pessoa recebe um convite na tela e pode aceitar ou recusar. As moedas ficam reservadas (se for plantar, as sementes também); o que não for feito volta para você.</p><div class="btns"><button id="hOk" data-w="${esc(wid)}">Enviar convite</button><button class="ghost" id="wClose">Cancelar</button></div>`;
+  $('#hN').textContent=who(wid,o&&o.farm)+(o&&o.farm?' · '+o.farm:'')+(o?' · '+starTxt(Math.max(1,Math.min(5,+o.rep||1)))+(PROF[o.prof]?' · '+PROF[o.prof].n:''):'')}
 
 function renderMktHud(){if($('#vMkt').hidden)return;
   const on=!!(db&&me&&isOn);$('#onSt').innerHTML=`<i class="led ${on?'on':''}"></i><span>${!db||!me?'Offline':on?'Online na praça':'Invisível'}</span>`;
@@ -1065,18 +1186,20 @@ $('#tools').addEventListener('click',e=>{const b=e.target.closest('button');if(!
   else setMode(mode===m?'tool':m)});
 $('#shopPop').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='shX'){$('#shopPop').hidden=true;renderDock();return}
   if(b.dataset.g){shopTab=b.dataset.g;renderShop();return}
-  if(b.dataset.k){const hi=homeInfo(b.dataset.k);if(hi&&!hi.nb){toast('Para comprar '+CAT[b.dataset.k].n.toLowerCase()+' construa antes um '+hi.home.toLowerCase()+'.');return}if(hi&&hi.na>=hi.cap){toast('Seu '+hi.home.toLowerCase()+' está cheio. Construa outro.');return}placing=b.dataset.k;mode='place';$('#shopPop').hidden=true;renderDock();renderMode();dirty=true}});
+  if(b.dataset.k){const c=CAT[b.dataset.k];if(!matOk(c.mat)){toast('Faltam materiais: '+matTxt(c.mat)+'. Faça serviços para vizinhos.');return}const hi=homeInfo(b.dataset.k);if(hi&&!hi.nb){toast('Para comprar '+CAT[b.dataset.k].n.toLowerCase()+' construa antes um '+hi.home.toLowerCase()+'.');return}if(hi&&hi.na>=hi.cap){toast('Seu '+hi.home.toLowerCase()+' está cheio. Construa outro.');return}placing=b.dataset.k;mode='place';$('#shopPop').hidden=true;renderDock();renderMode();dirty=true}});
 $('#modeDone').onclick=()=>setMode('tool');
 $('#seedPop').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='sdX'){$('#seedPop').hidden=true;renderDock();return}
-  const c=b.dataset.buy;if(!c)return;const q=+b.dataset.q,cost=q*CROPS[c].seed;if(S.coins<cost){toast('Moedas insuficientes.');return}
+  if(b.dataset.pick){seed=b.dataset.pick;$('#seedPop').hidden=true;renderAll();toast(CROPS[seed].n+' escolhido. Toque nos campos arados para plantar.');return}
+  const c=b.dataset.buy;if(!c||CROPS[c].rare)return;const q=+b.dataset.q,cost=q*CROPS[c].seed;if(S.coins<cost){toast('Moedas insuficientes.');return}
   S.coins-=cost;S.seeds[c]=(S.seeds[c]||0)+q;seed=c;save();$('#seedPop').hidden=true;renderAll();toast(CROPS[c].n+' escolhido (+'+q+'). Toque nos campos arados para plantar.')});
 $('#seeds').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){seed=b.dataset.s;renderDock();const c=CROPS[seed];toast(c.n+' escolhido'+((S.seeds[seed]||0)?'':' — cada semente custa '+c.seed+' moedas e é comprada ao plantar')+'.')}});
 $('#zIn').onclick=()=>zoomAt(MV,1.25);$('#zOut').onclick=()=>zoomAt(MV,1/1.25);
 $('#fname').addEventListener('change',e=>{S.name=e.target.value.trim().slice(0,28)||'Minha fazenda';save();if(isOn)presence()});
 $('#bMkt').onclick=()=>tab(true);$('#bBack').onclick=()=>tab(false);
+$('#bProf').onclick=()=>openProfile();$('#bSos').onclick=()=>openSos();$('#bEat').onclick=()=>eat();
 $('#bBarn').onclick=()=>{const p=$('#barnPop');p.hidden=!p.hidden;$('#bBarn').setAttribute('aria-pressed',!p.hidden);if(!p.hidden)renderBarn()};
-$('#barnPop').addEventListener('click',e=>{if(e.target.id==='pMkt'){tab(true);openPanel('sell')}if(e.target.id==='bUp')upgradeBarn()});
-$('#nbar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='nOn'){tab(true);return}
+$('#barnPop').addEventListener('click',e=>{if(e.target.id==='pMkt'){tab(true);openPanel('sell')}if(e.target.id==='bUp')upgradeBarn();const c=e.target.closest('[data-craft]');if(c)craft(c.dataset.craft)});
+$('#nbar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='nOn'){tab(true);return}if(b.id==='nVila'){vilaGo();return}
   if(b.dataset.nb)hireDialog(b.dataset.nb,b.dataset.p)});
 const BLD={sell:[330,380],shop:[560,300],board:[840,440]};
 function svgPt(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
@@ -1087,17 +1210,18 @@ $('#plaza').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if
 $('#plaza').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const t=e.target.closest('.av');if(t&&t.dataset.av!=='_me'){e.preventDefault();avatarCard(t.dataset.av)}});
 $('#mPanel').addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
   if(t.id==='pX')closePanel();
+  else if(d.ord)ordGive(d.ord);else if(d.ordget)ordClaim();
   else if(d.sell){const c=d.sell,q=d.q==='all'?S.barn[c]:1;if(!(S.barn[c]>=q))return;const g=q*mkPrice(c);S.barn[c]-=q;S.coins+=g;track('vender',c,q);track('ganhar','',g);save();renderAll();toast('+'+g+' moedas')}
-  else if(d.buy){const c=d.buy,q=+d.q,cost=q*CROPS[c].seed;if(S.coins<cost)return;S.coins-=cost;S.seeds[c]=(S.seeds[c]||0)+q;save();renderAll();toast('+'+q+' sementes de '+CROPS[c].n)}
+  else if(d.buy){const c=d.buy,q=+d.q,cost=q*CROPS[c].seed;if(!CROPS[c]||CROPS[c].rare||S.coins<cost)return;S.coins-=cost;S.seeds[c]=(S.seeds[c]||0)+q;save();renderAll();toast('+'+q+' sementes de '+CROPS[c].n)}
   else if(t.id==='jPost')post($('#jAct').value,+$('#jQty').value,+$('#jPay').value,'',$('#jCrop').value);
-  else if(d.acc){t.disabled=true;try{await db.doc('jobs/'+d.acc).update({worker:me,status:'andamento'});openWork(d.acc)}catch(e){toast('Não deu para aceitar.')}}
+  else if(d.acc){const ja=JOBS.find(x=>x.id===d.acc);if(ja&&ja.action==='curar'&&S.prof!=='tratador'){toast('Só tratadores curam animais. Escolha a profissão no Perfil (nível 4).');return}t.disabled=true;try{await db.doc('jobs/'+d.acc).update({worker:me,status:'andamento'});openWork(d.acc)}catch(e){toast('Não deu para aceitar.')}}
   else if(d.go)openWork(d.go);
   else if(d.cancel){const j=JOBS.find(x=>x.id===d.cancel);if(!j||j.status!=='aberto')return;try{await db.doc('jobs/'+j.id).delete();S.coins+=j.pay+(j.seedCost||0);S.applied=[...S.applied,j.id].slice(-60);save();renderAll();toast('Pedido cancelado, moedas devolvidas.')}catch(e){}}
 });
 $('#bOn').onclick=()=>{stealth=isOn;setOnline(!isOn);toast(isOn?'Agora você está invisível.':'Você está online na praça!')};
 $('#bJobs').onclick=()=>openPanel('board');
 $('#offerC').addEventListener('change',e=>{offer=e.target.checked;if(offer&&!isOn){stealth=false;setOnline(true)}else presence();syncAvatars()});
-$('#priceI').addEventListener('change',e=>{price=Math.max(1,Math.min(50,+e.target.value|0));e.target.value=price;presence()});
+$('#priceI').addEventListener('change',e=>{const c=priceCap(),v=+e.target.value|0;price=Math.max(1,Math.min(c,v));if(v>c)toast('Com '+stars()+' estrela'+(stars()>1?'s':'')+' você pode cobrar até '+c+'. Ganhe reputação para cobrar mais.');e.target.value=price;presence()});
 $('#chatF').addEventListener('submit',e=>{e.preventDefault();const i=$('#chatI');say(i.value);i.value=''});
 $('#quick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)say(b.textContent)});
 $('#invite').addEventListener('click',async e=>{const id=$('#invite').dataset.id,j=JOBS.find(x=>x.id===id);if(!j)return;
@@ -1105,6 +1229,10 @@ $('#invite').addEventListener('click',async e=>{const id=$('#invite').dataset.id
   if(e.target.id==='ivOk'){DISM.add(id);renderInvite();try{await db.doc('jobs/'+id).update({status:'andamento'});openWork(id)}catch(x){toast('Não deu para aceitar.')}}});
 $('#ov').addEventListener('click',e=>{const t=e.target;if(t===$('#ov')||t.id==='wClose'){SELL=null;closeWork();return}
   if(t.id==='sellOk'){sellDo();return}
+  const pc=t.closest('[data-prof]');if(pc){chooseProf(pc.dataset.prof);return}
+  if(t.id==='sosPest'){sosPost('limpar',S.plots.filter(p=>p.pest).length,+$('#sosPay').value);return}
+  if(t.id==='sosVet'){sosPost('curar',S.items.filter(i=>i.sick&&!i.vet).length,12);return}
+  if(t.id==='sosVila'){callVet();return}
   if(t.id==='wDeliver')deliver();
   if(t.id==='hOk'){post($('#hAct').value,+$('#hQty').value,+$('#hPay').value,t.dataset.w,$('#hCrop').value);closeWork()}
   if(t.id==='acHire'){hireDialog(t.dataset.w,t.dataset.p);return}
@@ -1119,14 +1247,16 @@ function tipText(x,y,w){if(mode==='tool'&&hitTractor(w)){const t=trState(),r=S.m
   if(mode==='move')return MOVE?'<b>Mover</b>Clique: colocar aqui':'<b>Mover</b>Clique no que quer mudar de lugar';
   let o=MV.occ.get(tkey(x,y));if(!o){const h=hitAt(MV,S,w);if(h&&h.t==='i')o=h}
   if(mode==='sell')return o?(o.t==='p'?'<b>Campo</b>Clique: desfazer':`<b>${esc(CAT[o.o.k].n)}</b>Clique: vender`):'';
-  const A=x2=>({arar:'Clique: arar',plantar:'Clique: plantar '+CROPS[seed].n.toLowerCase()+((S.seeds[seed]||0)?'':' ('+CROPS[seed].seed+' moedas)'),regar:'Clique: regar',colher:'Clique: colher'})[x2]||'';
+  const A=x2=>({limpar:'Clique: limpar',arar:'Clique: arar',plantar:'Clique: plantar '+CROPS[seed].n.toLowerCase()+((S.seeds[seed]||0)?'':' ('+CROPS[seed].seed+' moedas)'),regar:'Clique: regar',colher:'Clique: colher'})[x2]||'';
   if(!o){if(!inArea(S,x,y))return '';return ''}
   if(o.t==='p'){const p=o.o,c=p.c?CROPS[p.c].n:'';
+    if(p.pest)return `<b>${p.pest.k==='corvo'?'Corvos!':'Ervas daninhas'} · ${pestLeft(p)}</b>${p.pest.k==='corvo'?'Só um vizinho espanta — toque em SOS':'Clique: limpar'}`;
     const head=p.s==='grama'?'Campo sem arar':p.s==='arado'?'Campo arado':ready(p)?c+' pronto!':thirsty(p)?c+' com sede! · '+fmtT(p):c+' crescendo · '+fmtT(p);
     return `<b>${esc(head)}</b>${A(actionAt(x,y))}`}
   const it=o.o,c=CAT[it.k];let st='';
   if(it.k==='celeiro')st=`Nível ${S.bl||1} · ${barnUsed()}/${barnCap()} itens · clique para abrir`;
   else if(c.houses){const na=S.items.filter(i=>i.k===c.houses).length,nb=S.items.filter(i=>i.k===it.k).length;st=`Abriga ${na}/${nb*CAP} ${CAT[c.houses].n.toLowerCase()}s`}
+  else if(c.feed&&it.sick)st=it.vet?'Doente · veterinário chega em '+fmtS((it.vet-Date.now())/1000):'Doente! Chame um tratador (SOS)';
   else if(c.feed)st=itemReady(it)?PROD[c.p].n+' pronto · clique para recolher':it.f?'Produzindo · '+fmtS(itemT(it)*(1-itemFrac(it))):'Com fome · clique para dar '+CROPS[c.feed].n.toLowerCase();
   else if(c.fruit)st=itemReady(it)?'Frutas maduras · clique para colher':'Frutas crescendo · '+fmtS(itemT(it)*(1-itemFrac(it)));
   return `<b>${esc(c.n)}</b>${st}`}
@@ -1141,7 +1271,9 @@ let lastD=0;
 function frame(now){requestAnimationFrame(frame);if(F.work||(S.tr&&S.tr.st==='away')||(db&&me&&JOBS.some(j=>j.owner===me&&j.status==='andamento')))dirty=true;if(!dirty&&now-lastD<120)return;dirty=false;lastD=now;const t=Date.now();
   if(!$('#vFarm').hidden)drawView(MV,S,t);if(WV&&workFarm)drawView(WV,workFarm,t)}
 requestAnimationFrame(frame);
-setInterval(()=>{if(S.tr&&S.tr.st!=='home'&&!$('#vFarm').hidden){const was=S.tr.st;trState();if(misOpen||was!==S.tr.st)renderMissions();if(was!==S.tr.st)toast('O trator voltou! Toque nele para receber.')}if(work)renderWork();if(!$('#vMkt').hidden)updBubbles()},1000);
+let tick=0;
+setInterval(()=>{tick++;pestTick();vilaTick();if(!$('#vFarm').hidden){renderTop();if(S.vt||tick%10===0)renderNbar();if(misOpen&&tick%5===0)renderMissions()}else if(PANEL==='sell'&&tick%5===0)renderPanel();
+  if(S.tr&&S.tr.st!=='home'&&!$('#vFarm').hidden){const was=S.tr.st;trState();if(misOpen||was!==S.tr.st)renderMissions();if(was!==S.tr.st)toast('O trator voltou! Toque nele para receber.')}if(work)renderWork();if(!$('#vMkt').hidden)updBubbles()},1000);
 
 /* ---------- conexão ---------- */
 (async()=>{

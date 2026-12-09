@@ -12,6 +12,21 @@ Abra `publico/index.html` no navegador ou publique a pasta `publico/` com `insta
 - Missões entregues no trator, que viaja e volta com a recompensa.
 - Mercado em praça isométrica: vender, comprar sementes, quadro de serviços, chat e contratar ou ser contratado por outros jogadores.
 
+## Trabalhar nas fazendas dos vizinhos
+Várias coisas só se conseguem ajudando outros jogadores:
+- **Materiais** (tábua, prego, lata de tinta, engrenagem): só vêm de serviços. Cada serviço dá 1, ou 2 se você fizer 5 canteiros ou mais. Eles servem para melhorar o celeiro, erguer construções e fazer ferramentas.
+- **Ferramentas** na oficina do celeiro: arado de ferro (ara 2× mais rápido), regador grande (rega 2× mais rápido, +1 XP) e cesta de colheita (3 por campo em vez de 2).
+- **Sementes raras** (girassol e abóbora): não estão à venda. Vêm como pagamento de donos de nível 4+ e de quem ajuda a limpar pragas.
+- **Reputação de 1 a 5 estrelas**: sobe com os serviços. As estrelas liberam animais, construções e árvores, e aumentam o preço máximo que você pode cobrar.
+- **Nível travado**: a partir do nível 5, subir exige um número de serviços feitos. Enquanto isso, o XP extra fica guardado.
+- **Missões de vizinhança**: fazer serviços, trabalhar canteiros fora da sua fazenda, ajudar vizinhos diferentes e contribuir com encomendas.
+- **Encomendas grandes**: a cada hora o mercado pede muitos itens de um produto. Todos contribuem e dividem o prêmio. Se a encomenda não for completada, cada um recebe metade do valor.
+- **Pragas**: ervas você mesmo tira; corvos só um vizinho espanta (o botão SOS pede ajuda no quadro). Espantalhos evitam corvos. Se ninguém limpar em 5 minutos, a plantação se perde.
+- **Animais doentes** param de produzir. Só um vizinho **tratador** cura, ou o veterinário da vila (80 moedas por animal, 3 minutos).
+- **Profissões** (nível 4): lavrador, jardineiro, colhedor e tratador. Na sua especialidade, o serviço para vizinhos paga +50% e dá XP e reputação em dobro.
+- **Energia**: cada ação na sua fazenda gasta 1 e recarrega devagar. Trabalhar para vizinhos não gasta energia e ainda rende marmitas, que repõem energia.
+- **Ajudar a vila**: até 5 vezes por dia, para quem está sem vizinhos online. Rende menos que um serviço de verdade.
+
 ## Salvamento e modo online
 - Fora do Claude o jogo roda **offline**: a fazenda fica salva no navegador (localStorage).
 - A praça online, o chat e os serviços entre jogadores usam a base de dados compartilhada dos artefatos do Claude (`claude.use("db")`). Hospedado em outro servidor, essas partes ficam desativadas até ligar um back-end próprio.
