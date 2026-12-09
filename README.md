@@ -8,6 +8,8 @@ Abra `publico/index.html` no navegador ou publique a pasta `publico/` com `insta
 - Mapa isométrico que cresce com o nível (10×10 no nível 1, +4 por nível até 60×60), com rua, rio, ponte e bosque.
 - Campos comprados na Loja: o fazendeiro ara (2 s agachado), você planta, de vez em quando a planta pede água (bônus de XP) e você colhe.
 - Sementes (trigo, milho, cenoura, tomate, morango), árvores frutíferas, animais com suas construções (galinheiro, aprisco, estábulo, chiqueiro; 6 por construção) e decorações.
+- **Raças de galinha** que liberam com o nível e a reputação, cada uma com seu produto: galinha comum (ovo), caipira (nível 2, ovo caipira), d'angola (nível 3, ovo de angola), sedosa (nível 4, pena macia), garnisé dourada (nível 5, ovo dourado), galinha negra (nível 6, ovo negro) e arco-íris (ovo arco-íris), que só nasce na chocadeira. Todas dividem o mesmo galinheiro.
+- **Chocadeira** (nível 2): junte duas galinhas e, por 30 moedas, choque um ovo por 3 minutos. Nasce uma das raças dos pais, ou às vezes uma raça acima da melhor delas, mesmo antes do nível dela. A arco-íris tem chance quando os dois pais são sedosa ou melhores. A janela mostra as chances e a coleção de raças.
 - Celeiro principal com limite de espaço e melhorias com tábuas, pregos e latas de tinta.
 - Missões entregues no trator, que viaja e volta com a recompensa.
 - Mercado em praça isométrica: vender, comprar sementes, quadro de serviços, chat e contratar ou ser contratado por outros jogadores.
