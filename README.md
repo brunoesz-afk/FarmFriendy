@@ -14,6 +14,7 @@ Abra `publico/index.html` no navegador ou publique a pasta `publico/` com `insta
 - **Prêmio diário**: uma sequência de 7 dias com prêmios cada vez maiores. Se você pular um dia, a sequência volta para o dia 1.
 - **Ranking** na praça: os fazendeiros ordenados por reputação, nível ou serviços feitos.
 - **Presentes**: no cartão de um vizinho, mande itens do seu celeiro (até 5 por dia). Os 3 primeiros do dia dão +1 de reputação.
+- **Pet**: a partir do nível 2 aparece a missão "Ganhe um amigo" (colher 10 vezes, regar 5 plantas com sede e alimentar animais 3 vezes). Ao completar, você escolhe uma de três caixas de presente e ganha um pet sorteado: cachorro, gato, coelho, patinho ou raposinha (a mais rara). Você dá um nome a ele. O pet segue o fazendeiro e, sempre que fica totalmente descansado (8 minutos), ajuda um pouco: rega uma planta com sede, tira uma erva daninha ou cava moedas, uma semente ou uma marmita. Toque no pet para ver o descanso, fazer carinho ou mudar o nome.
 - Celeiro principal com limite de espaço e melhorias com tábuas, pregos e latas de tinta.
 - Missões entregues no trator, que viaja e volta com a recompensa.
 - Mercado em praça isométrica: vender, comprar sementes, quadro de serviços, chat e contratar ou ser contratado por outros jogadores.
