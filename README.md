@@ -10,6 +10,10 @@ Abra `publico/index.html` no navegador ou publique a pasta `publico/` com `insta
 - Sementes (trigo, milho, cenoura, tomate, morango), árvores frutíferas, animais com suas construções (galinheiro, aprisco, estábulo, chiqueiro; 6 por construção) e decorações.
 - **Raças de galinha** que liberam com o nível e a reputação, cada uma com seu produto: galinha comum (ovo), caipira (nível 2, ovo caipira), d'angola (nível 3, ovo de angola), sedosa (nível 4, pena macia), garnisé dourada (nível 5, ovo dourado), galinha negra (nível 6, ovo negro) e arco-íris (ovo arco-íris), que só nasce na chocadeira. Todas dividem o mesmo galinheiro.
 - **Chocadeira** (nível 2): junte duas galinhas e, por 30 moedas, choque um ovo por 3 minutos. Nasce uma das raças dos pais, ou às vezes uma raça acima da melhor delas, mesmo antes do nível dela. A arco-íris tem chance quando os dois pais são sedosa ou melhores. A janela mostra as chances e a coleção de raças.
+- **Fábricas** (Loja › Fábricas): padaria (pão, bolo), queijaria (queijo, manteiga), tear (tecido, manta) e doceria (suco, geleia, doce de abóbora). Elas transformam produtos do celeiro em itens que valem mais que os ingredientes somados.
+- **Prêmio diário**: uma sequência de 7 dias com prêmios cada vez maiores. Se você pular um dia, a sequência volta para o dia 1.
+- **Ranking** na praça: os fazendeiros ordenados por reputação, nível ou serviços feitos.
+- **Presentes**: no cartão de um vizinho, mande itens do seu celeiro (até 5 por dia). Os 3 primeiros do dia dão +1 de reputação.
 - Celeiro principal com limite de espaço e melhorias com tábuas, pregos e latas de tinta.
 - Missões entregues no trator, que viaja e volta com a recompensa.
 - Mercado em praça isométrica: vender, comprar sementes, quadro de serviços, chat e contratar ou ser contratado por outros jogadores.
