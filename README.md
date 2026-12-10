@@ -37,3 +37,19 @@ Várias coisas só se conseguem ajudando outros jogadores:
 ## Salvamento e modo online
 - Fora do Claude o jogo roda **offline**: a fazenda fica salva no navegador (localStorage).
 - A praça online, o chat e os serviços entre jogadores usam a base de dados compartilhada dos artefatos do Claude (`claude.use("db")`). Hospedado em outro servidor, essas partes ficam desativadas até ligar um back-end próprio.
+
+## Jogar no seu site
+Os arquivos de `publico/` são o site inteiro: `index.html`, `manifest.webmanifest`, `sw.js` e a pasta `icons/`. Copie essa pasta para qualquer hospedagem com HTTPS (o `instalar.sh` faz isso no servidor da fsadesigners).
+- O jogo abre no navegador e funciona sem internet depois da primeira visita.
+- No Android (Chrome), aparece o botão **Instalar o jogo**, ou a opção **Instalar app** no menu ⋮. No iPhone (Safari), use Compartilhar › **Adicionar à Tela de Início**.
+- Fora do Claude o jogo roda no **modo offline**: o progresso fica salvo no aparelho, e a praça, o chat, os presentes, o ranking e os serviços entre jogadores não aparecem.
+- Quando publicar uma mudança grande, aumente a versão em `CACHE` no `sw.js` (por exemplo `fazendaboa-v2`) para todo mundo receber a atualização.
+
+## APK para Android
+A cada mudança em `publico/`, o GitHub Actions (`.github/workflows/apk.yml`) gera o APK sozinho:
+1. Abra **Releases** no GitHub e entre em **Fazenda Boa para Android**.
+2. Baixe o **FazendaBoa.apk** no celular e abra o arquivo.
+3. Se o Android pedir, permita instalar apps dessa fonte.
+
+O APK também roda no modo offline. Ele é assinado com a chave de testes (debug), o que serve para instalar direto no celular. Para publicar na Play Store, é preciso gerar uma versão assinada com uma chave própria.
+

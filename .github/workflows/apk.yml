@@ -1,0 +1,76 @@
+# Gera o APK do Fazenda Boa para Android a cada mudança no jogo.
+# O arquivo fica em: Releases > "Fazenda Boa para Android" > FazendaBoa.apk
+name: Gerar APK
+
+on:
+  push:
+    branches: [main]
+    paths: ['publico/**', '.github/workflows/apk.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Montar o projeto Android (Capacitor)
+        run: |
+          mkdir app && cd app
+          npm init -y > /dev/null
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          cp -r ../publico www
+          npx cap init "Fazenda Boa" br.com.fsadesigners.fazendaboa --web-dir www
+          npx cap add android
+          npx cap sync android
+
+      - name: Ícone e versão
+        run: |
+          pip install --quiet pillow
+          python3 - <<'EOF'
+          from PIL import Image
+          import os, shutil
+          res = 'app/android/app/src/main/res'
+          shutil.rmtree(os.path.join(res, 'mipmap-anydpi-v26'), ignore_errors=True)
+          src = Image.open('publico/icons/icon-512.png').convert('RGBA')
+          for d, s in {'mdpi': 48, 'hdpi': 72, 'xhdpi': 96, 'xxhdpi': 144, 'xxxhdpi': 192}.items():
+              im = src.resize((s, s), Image.LANCZOS)
+              for n in ('ic_launcher.png', 'ic_launcher_round.png', 'ic_launcher_foreground.png'):
+                  im.save(os.path.join(res, 'mipmap-' + d, n))
+          EOF
+          sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"1.${{ github.run_number }}\"/" app/android/app/build.gradle
+
+      - name: Compilar o APK
+        run: |
+          cd app/android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/FazendaBoa.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FazendaBoa-apk
+          path: FazendaBoa.apk
+
+      - name: Publicar em Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete apk --yes --cleanup-tag || true
+          gh release create apk FazendaBoa.apk \
+            --target "${{ github.sha }}" \
+            --title "Fazenda Boa para Android" \
+            --notes "Baixe o FazendaBoa.apk no celular Android e abra para instalar. Se o Android pedir, permita instalar apps desta fonte. Versão 1.${{ github.run_number }}. O jogo no app funciona no modo offline (sem praça online)." \
+            --latest

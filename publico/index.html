@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3f9a2c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fazenda Boa">
 <title>Fazenda Boa</title>
 <meta name="claude:search" content="Jogo de fazenda isométrico no navegador. O jogador planta, colhe, cria sete raças de galinha com uma chocadeira que sorteia pintinhos, fábricas como padaria e queijaria, um pet que segue o fazendeiro, outros animais e melhora o celeiro, mas precisa trabalhar nas fazendas dos vizinhos para ganhar materiais, reputação, sementes raras e energia. Tem profissões, pragas, animais doentes, encomendas coletivas e um mercado com chat, no estilo de FarmVille.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -274,6 +278,7 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;bac
 @keyframes pop{from{transform:scale(.2);opacity:0}}
 .pbn{background:#fff3c4;border-radius:14px;padding:10px;align-items:flex-start}.pbn img{width:96px;height:84px;background:#fff;border-radius:14px}.pnl{display:grid;gap:4px;font-weight:700;font-size:13px;margin:6px 0}.pnl input{min-height:40px}
 @media(prefers-reduced-motion:reduce){.gbox svg,.gpet{animation:none!important}.gbox .lid{transition:none}}
+.inst{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);z-index:6;min-height:44px;padding:6px 18px;border-radius:999px;background:linear-gradient(#7cc24f,#3f9a2c);box-shadow:0 3px 0 #2a6e1c,0 0 0 3px #fff}.inst[hidden]{display:none}
 .sl{display:grid;gap:8px;margin:8px 0}.sl .row{border-top:1px dashed var(--line)}
 @media(max-width:600px){.be .xpbar{display:none}.sos{top:206px}.hud.tr{flex-direction:column}.hud.tr .rb:not(.sm){width:46px;height:46px}}
 </style>
@@ -285,6 +290,7 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;bac
 
   <div class="hint" id="hint"></div>
   <button class="sos" id="bSos" hidden></button>
+  <button class="inst" id="bInst" hidden>Instalar o jogo</button>
   <div class="modebar" id="modeBar" hidden><span id="modeTxt"></span><button id="modeDone">Pronto</button></div>
 
   <div class="hud tl">
@@ -1482,6 +1488,14 @@ function frame(now){requestAnimationFrame(frame);{const dt=Math.min(60,now-(petL
   if(!$('#vFarm').hidden)drawView(MV,S,t);if(WV&&workFarm)drawView(WV,workFarm,t)}
 requestAnimationFrame(frame);
 let tick=0;
+/* app web instalável: só no site próprio */
+if(typeof claude==='undefined'&&!window.Capacitor&&/^https?:$/.test(location.protocol)){try{
+  const add=(t,a)=>{const e=document.createElement(t);for(const k in a)e.setAttribute(k,a[k]);document.head.appendChild(e)};
+  add('link',{rel:'manifest',href:'manifest.webmanifest'});add('link',{rel:'apple-touch-icon',href:'icons/apple-touch-icon.png'});add('link',{rel:'icon',type:'image/png',href:'icons/icon-192.png'});
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+  let ip=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('#bInst').hidden=false});
+  $('#bInst').onclick=async()=>{if(!ip)return;ip.prompt();try{await ip.userChoice}catch(e){}ip=null;$('#bInst').hidden=true};
+  window.addEventListener('appinstalled',()=>{$('#bInst').hidden=true;toast('Jogo instalado! Abra pelo ícone Fazenda Boa.')})}catch(e){}}
 setTimeout(dailyCheck,1500);
 setInterval(()=>{tick++;pestTick();vilaTick();if(tick%3===0)petHelp();if(tick%30===0){dailyCheck();rankPush()}if(!$('#vFarm').hidden){renderTop();if(S.vt||tick%10===0)renderNbar();if(misOpen&&tick%5===0)renderMissions()}else if(PANEL==='sell'&&tick%5===0)renderPanel();
   if(S.tr&&S.tr.st!=='home'&&!$('#vFarm').hidden){const was=S.tr.st;trState();if(misOpen||was!==S.tr.st)renderMissions();if(was!==S.tr.st)toast('O trator voltou! Toque nele para receber.')}if(work)renderWork();if(!$('#vMkt').hidden)updBubbles()},1000);
