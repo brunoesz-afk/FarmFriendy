@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#3f9a2c">
+<script src="config.js"></script>
+<script src="online.js"></script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Fazenda Boa">
@@ -1293,7 +1295,7 @@ function plaza(){
 }
 
 const HAIR=['#3b2416','#e0a040','#c8502a','#1e1e1e','#f0d080','#8a5a34'],SHIRT=['#d9483a','#2f7ad1','#3f9a2c','#8e4fb5','#f07a1a','#e8b830','#20a0a0'],PANTS=['#3b5a8a','#2b2116','#5a7a3a','#6b4425'],SKIN=['#f1c29a','#d9a27a','#a8714a','#f6d2b0'];
-function avatarSVG(id){const h=hsh(id),hr=HAIR[h%6],sh=SHIRT[(h>>3)%7],pa=PANTS[(h>>6)%4],sk=SKIN[(h>>8)%4],lg=(h>>10)%2;
+function avatarSVG(id){const h=hsh(id),hr=HAIR[h%6],sh=SHIRT[(h>>>3)%7],pa=PANTS[(h>>>6)%4],sk=SKIN[(h>>>8)%4],lg=(h>>>10)%2;
   return `<ellipse rx="13" ry="5" fill="rgba(0,0,0,.25)"/><rect x="-8" y="-26" width="7" height="24" rx="3" fill="${pa}"/><rect x="1" y="-26" width="7" height="24" rx="3" fill="${pa}"/><rect x="-9" y="-5" width="9" height="5" rx="2" fill="#3a2414"/><rect x="1" y="-5" width="9" height="5" rx="2" fill="#3a2414"/>
   <rect x="-12" y="-50" width="24" height="27" rx="7" fill="${sh}"/><path d="M-12 -42 H12 M-12 -34 H12" stroke="rgba(255,255,255,.35)" stroke-width="2"/><rect x="-17" y="-47" width="6" height="19" rx="3" fill="${sh}"/><rect x="11" y="-47" width="6" height="19" rx="3" fill="${sh}"/><circle cx="-14" cy="-27" r="3.5" fill="${sk}"/><circle cx="14" cy="-27" r="3.5" fill="${sk}"/>
   ${lg?`<path d="M-12 -62 Q-14 -44 -8 -44 H8 Q14 -44 12 -62Z" fill="${hr}"/>`:''}<circle cx="0" cy="-60" r="11" fill="${sk}"/><circle cx="4" cy="-61" r="1.6" fill="#2b2116"/><circle cx="-3" cy="-61" r="1.6" fill="#2b2116"/><path d="M-2 -55 Q1 -53 4 -55" stroke="#9a5a3a" stroke-width="1.5" fill="none"/><path d="M-11 -61 Q-12 -74 0 -74 Q12 -74 11 -61 Q4 -68 -11 -61Z" fill="${hr}"/>`}
@@ -1352,7 +1354,7 @@ function openWork(id){const j=JOBS.find(x=>x.id===id);if(!j)return;work=id;workF
   WV.hl=(o,t)=>{const jj=JOBS.find(x=>x.id===work);if(!jj)return null;const d=jj.done||[];if(t==='i')return jj.action==='curar'&&o.sick&&!d.includes(o.id)?'ok':null;return d.includes(o.x+','+o.y)?'sel':elig(o,jj.action)?'ok':null};
   WV.overlay=(ctx,vis)=>{const jj=JOBS.find(x=>x.id===work);if(!jj||!workFarm)return;const d=jj.done||[];
     if(false){const A=areaOf(workFarm);for(let x=A.x0;x<A.x1;x++)for(let y=A.y0;y<A.y1;y++){const [sx,sy]=isoP(x,y);if(!vis(sx,sy)||WV.occ.get(tkey(x,y)))continue;const sel=d.includes(x+','+y);poly(ctx,[isoP(x,y),isoP(x+1,y),isoP(x+1,y+1),isoP(x,y+1)],sel?'rgba(176,117,64,.8)':'rgba(255,255,255,.1)',sel?'#f2b632':'rgba(255,255,255,.7)',sel?2.5:1.2,sel?[]:[4,4])}}};
-  if(unFarm)unFarm();unFarm=db.doc('farms/'+j.owner).onSnapshot(s=>{const first=!workFarm;workFarm=migrate(s.exists?s.data():null);rebuildOcc(WV,workFarm);if(first){centerOn(WV,{plots:workFarm.plots});WV.cam.z=.9}renderWork();dirty=true},()=>{});renderWork()}
+  if(unFarm)unFarm();unFarm=db.doc('farms/'+j.owner).onSnapshot(s=>{if(!WV||work!==j.id)return;const first=!workFarm;workFarm=migrate(s.exists?s.data():null);rebuildOcc(WV,workFarm);if(first){centerOn(WV,{plots:workFarm.plots});WV.cam.z=.9}renderWork();dirty=true},()=>{});renderWork()}
 function closeWork(){work=null;WV=null;if(unFarm){unFarm();unFarm=null}$('#ov').hidden=true}
 function renderWork(){
   const j=JOBS.find(x=>x.id===work),m=$('#modal');
@@ -1504,8 +1506,10 @@ setInterval(()=>{tick++;pestTick();vilaTick();if(tick%3===0)petHelp();if(tick%30
 (async()=>{
   const net=$('#net'),off=t=>{net.textContent=t;renderAll()};
   const timer=setTimeout(()=>off('Sem conexão — jogando offline'),10000);
-  if(typeof claude==='undefined'||!claude.use){clearTimeout(timer);off('Offline — salvo neste navegador');return}
-  try{db=await claude.use('db');user=await claude.use('user')}catch(e){}
+  const RT=(typeof claude!=='undefined'&&claude.use)?claude:window.fazendaOnline;
+  if(!RT||!RT.use){clearTimeout(timer);off('Offline — salvo neste navegador');return}
+  net.textContent='Conectando…';
+  try{db=await RT.use('db');user=await RT.use('user')}catch(e){}
   if(!db||!user){clearTimeout(timer);db=null;off('Offline — salvo neste navegador');return}
   try{me=await user.id()}catch(e){}
   if(!me){clearTimeout(timer);db=null;off('Offline — salvo neste navegador');return}

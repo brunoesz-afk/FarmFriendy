@@ -38,6 +38,31 @@ Várias coisas só se conseguem ajudando outros jogadores:
 - Fora do Claude o jogo roda **offline**: a fazenda fica salva no navegador (localStorage).
 - A praça online, o chat e os serviços entre jogadores usam a base de dados compartilhada dos artefatos do Claude (`claude.use("db")`). Hospedado em outro servidor, essas partes ficam desativadas até ligar um back-end próprio.
 
+## Modo online fora do Claude (Supabase + Vercel)
+Dentro do Claude, o jogo usa o banco do próprio Claude. No seu site e no APK, ele usa o **Supabase** pelo arquivo `publico/online.js`. As regras do jogo são as mesmas nos dois lugares.
+
+### 1. Supabase (uma vez)
+1. Crie um projeto em supabase.com.
+2. Em **SQL Editor › New query**, cole o conteúdo de `supabase/setup.sql` e clique em **Run**.
+3. Em **Authentication › Sign In / Providers**, ative **Allow anonymous sign-ins**. Assim cada jogador entra só digitando o nome, sem e-mail e sem senha.
+4. Em **Project Settings › API** (ou Data API), copie a **Project URL** e a chave **anon** / **publishable**.
+5. Coloque os dois valores em `publico/config.js` e envie para o GitHub. Essa chave foi feita para ficar pública: quem protege os dados são as regras do `setup.sql`.
+
+Regras de segurança: qualquer jogador conectado lê os dados. Só você grava a sua fazenda, a sua presença na praça, o seu ranking e o seu perfil. Pedidos de serviço, presentes e chat podem ser criados por qualquer jogador. O chat só pode ser apagado por quem escreveu, e o presente só por quem mandou ou por quem recebeu.
+
+### 2. Vercel
+1. Em vercel.com, clique em **Add New › Project** e importe o repositório `FarmFriendy` do GitHub.
+2. Deixe **Framework Preset** em *Other*. O `vercel.json` já manda publicar a pasta `publico`.
+3. Clique em **Deploy**. Cada envio para o GitHub atualiza o site sozinho.
+4. Se quiser um domínio próprio, adicione em **Settings › Domains** (por exemplo `fazenda.fsadesigners.com.br`).
+
+### Como fica para o jogador
+- Na primeira vez, o jogo pergunta o nome. Depois, entra sozinho naquele aparelho.
+- A conta fica ligada ao navegador ou celular. Se a pessoa limpar os dados do navegador, começa uma fazenda nova.
+- Sem internet, o jogo continua no modo offline e volta a sincronizar quando a conexão volta.
+- O APK gerado pelo GitHub Actions usa a mesma configuração e também entra online.
+- O jogo do Claude e o do Supabase são mundos separados: quem joga em um não aparece no outro.
+
 ## Jogar no seu site
 Os arquivos de `publico/` são o site inteiro: `index.html`, `manifest.webmanifest`, `sw.js` e a pasta `icons/`. Copie essa pasta para qualquer hospedagem com HTTPS (o `instalar.sh` faz isso no servidor da fsadesigners).
 - O jogo abre no navegador e funciona sem internet depois da primeira visita.
